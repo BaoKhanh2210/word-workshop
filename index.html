@@ -1858,7 +1858,7 @@ if (!Array.prototype.flatMap) {
     ["Z", "zebra", "\u{1F993}"]
   ];
   const LETTERS = ABC.map((x) => x[0]);
-  const LN = { A: "A", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "jee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "el", M: "em", N: "en", O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you", V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee" };
+  const LN = Object.fromEntries(LETTERS.map((L) => [L, L]));
   const LOOKALIKE = { B: "DPR", D: "BPO", P: "BDR", Q: "OG", O: "QCD", C: "GO", G: "CQ", E: "FB", F: "EP", M: "NW", N: "MH", W: "MV", V: "WY", U: "VO", I: "LJ", J: "IL", L: "IT", T: "LI", K: "XR", X: "KY", Y: "VX", Z: "SN", S: "ZC", H: "NA", A: "HR", R: "PB" };
   let abcRange = lsGet("ab-range", ["A", "Z"]);
   if (!Array.isArray(abcRange) || !LETTERS.includes(abcRange[0]) || !LETTERS.includes(abcRange[1]))
