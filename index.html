@@ -284,6 +284,13 @@ details.add[open] summary{margin-bottom:12px}
 .hunt{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .hl{aspect-ratio:1/1;max-width:100%;font-family:var(--display);font-weight:800;font-size:clamp(26px,6vw,36px);border-radius:12px;border:2px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .hl.found{background:var(--good-bg);border-color:var(--good);color:var(--good)}
+.rangebar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin:12px 0;padding:12px 14px;border-radius:16px;background:var(--panel, #fff);border:2px dashed var(--line, #e3d9c6);font-weight:700}
+.rangebar[hidden]{display:none}
+.rangebar select{font:inherit;font-size:20px;font-weight:800;padding:6px 10px;border-radius:12px;border:2px solid var(--line, #e3d9c6);background:#fff;color:#222;min-width:64px}
+.rb-chips{display:flex;flex-wrap:wrap;gap:6px}
+.rangebar .chip{font:inherit;font-weight:800;padding:6px 12px;border-radius:999px;border:2px solid var(--line, #e3d9c6);background:transparent;color:inherit;cursor:pointer}
+.rangebar .chip[aria-pressed="true"]{background:var(--accent, #ff8a3d);border-color:var(--accent, #ff8a3d);color:#fff}
+.rb-now{flex-basis:100%;font-size:14px;letter-spacing:.06em}
 @supports not (aspect-ratio:1/1){
   .abc-tile{height:64px}.hl{height:58px}.mc{height:96px}.wheel-box{height:min(420px,86vw)}
   .balloon{height:88px}
@@ -318,6 +325,13 @@ details.add[open] summary{margin-bottom:12px}
   <div class="status" id="status" hidden></div>
 
   <section class="teams" id="teams" hidden></section>
+
+  <div class="rangebar" id="rangeBar" hidden>
+    <span class="rb-t">🔤 Ôn chữ cái từ</span>
+    <select id="rFrom" aria-label="Từ chữ"></select><span>đến</span><select id="rTo" aria-label="Đến chữ"></select>
+    <span class="rb-chips"><button class="chip" data-to="E">A–E</button><button class="chip" data-to="J">A–J</button><button class="chip" data-to="M">A–M</button><button class="chip" data-to="R">A–R</button><button class="chip" data-to="Z">A–Z</button></span>
+    <span class="muted rb-now" id="rNow"></span>
+  </div>
 
   <nav class="games" id="games" aria-label="Chọn trò chơi"></nav>
 
@@ -832,6 +846,7 @@ if (!Array.prototype.flatMap) {
     words = [];
     lastSig = "";
     $("#shareBox").hidden = true;
+    renderRange();
     init();
   }
   $$(".pages button").forEach((b) => b.onclick = () => {
@@ -1255,12 +1270,12 @@ if (!Array.prototype.flatMap) {
     lsSet(MODES[MODE].gameKey, game);
     $$(".g").forEach((b) => b.setAttribute("aria-pressed", b.dataset.g === game));
     mascot(null, "".concat(g.name, ": ").concat(g.desc.charAt(0).toLowerCase() + g.desc.slice(1), " nh\xE9!"));
-    if (g.id === "picture" && words.filter(hasPic).length < 4) {
+    if (g.id === "picture" && gameWords().filter(hasPic).length < 4) {
       play.innerHTML = '<div class="empty"><h2>'.concat(g.name, "</h2><p>C\u1EA7n \xEDt nh\u1EA5t 4 t\u1EEB c\xF3 h\xECnh. B\u1EA5m \u201C\u0110\u1ED5i h\xECnh\u201D trong Kho t\u1EEB v\u1EF1ng \u0111\u1EC3 th\xEAm h\xECnh.</p></div>");
       return;
     }
-    if (words.length < g.min) {
-      play.innerHTML = '<div class="empty"><h2>'.concat(g.name, "</h2><p>Tr\xF2 n\xE0y c\u1EA7n \xEDt nh\u1EA5t ").concat(g.min, " t\u1EEB. Hi\u1EC7n c\xF3 ").concat(words.length, " t\u1EEB.</p></div>");
+    if (gameWords().length < g.min) {
+      play.innerHTML = '<div class="empty"><h2>'.concat(g.name, "</h2><p>Tr\xF2 n\xE0y c\u1EA7n \xEDt nh\u1EA5t ").concat(g.min, " t\u1EEB. Hi\u1EC7n c\xF3 ").concat(gameWords().length, " t\u1EEB").concat(MODE === "abc" ? " cho ch\u1EEF ".concat(RL()[0], "\u2013").concat(RL()[RL().length - 1], ". H\xE3y ch\u1ECDn kho\u1EA3ng ch\u1EEF c\xE1i r\u1ED9ng h\u01A1n ho\u1EB7c ch\u01A1i tr\xF2 ch\u1EEF c\xE1i") : "", ".</p></div>");
       return;
     }
     ({ board: Board, listenLetter: ListenLetter, caseMatch: CaseMatch, firstLetter: FirstLetter, missingLetter: MissingLetter, abcOrder: AbcOrder, balloon: Balloon, hunt: Hunt, countOn: CountOn, missing: Missing, three: Three, build: Build, readLine: ReadLine, speak: Speak, listenEq: ListenEq, trueFalse: TrueFalse, cards: Cards, picture: Picture, quiz: Quiz, listen: Listen, spell: Spell, scramble: Scramble, guess: Guess, memory: Memory, match: Match, speed: Speed, wheel: Wheel })[game]();
@@ -1276,10 +1291,10 @@ if (!Array.prototype.flatMap) {
     $("#again").onclick = again;
   }
   function wordOpts(w, n = 4) {
-    return shuffle([w, ...shuffle(words.filter((x) => x.id !== w.id)).slice(0, n - 1)]);
+    return shuffle([w, ...shuffle(gameWords().filter((x) => x.id !== w.id)).slice(0, n - 1)]);
   }
   function Cards() {
-    let deck = shuffle(words), i = 0, dir = lsGet("mw-card-dir", "en");
+    let deck = shuffle(gameWords()), i = 0, dir = lsGet("mw-card-dir", "en");
     function draw() {
       const w = deck[i];
       const en = "".concat(pic(w, "xl", true), '<div class="big-word">').concat(esc(w.word), "</div>"), vn = "".concat(pic(w, "xl", true), '<div class="vi-word">').concat(esc(vi(w)), "</div>");
@@ -1307,7 +1322,7 @@ if (!Array.prototype.flatMap) {
         draw();
       };
       $("#shuf").onclick = () => {
-        deck = shuffle(words);
+        deck = shuffle(gameWords());
         i = 0;
         draw();
       };
@@ -1845,12 +1860,76 @@ if (!Array.prototype.flatMap) {
   const LETTERS = ABC.map((x) => x[0]);
   const LN = { A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "jee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "el", M: "em", N: "en", O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you", V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee" };
   const LOOKALIKE = { B: "DPR", D: "BPO", P: "BDR", Q: "OG", O: "QCD", C: "GO", G: "CQ", E: "FB", F: "EP", M: "NW", N: "MH", W: "MV", V: "WY", U: "VO", I: "LJ", J: "IL", L: "IT", T: "LI", K: "XR", X: "KY", Y: "VX", Z: "SN", S: "ZC", H: "NA", A: "HR", R: "PB" };
+  let abcRange = lsGet("ab-range", ["A", "Z"]);
+  if (!Array.isArray(abcRange) || !LETTERS.includes(abcRange[0]) || !LETTERS.includes(abcRange[1]))
+    abcRange = ["A", "Z"];
+  function RL() {
+    const a = LETTERS.indexOf(abcRange[0]), b = LETTERS.indexOf(abcRange[1]);
+    return LETTERS.slice(Math.min(a, b), Math.max(a, b) + 1);
+  }
+  const inRange = (L) => RL().includes(L);
+  function letterOfWord(w) {
+    const k = ABC_WORDS.findIndex((x) => x[0] === String(w.word).toLowerCase().trim());
+    if (k >= 0)
+      return LETTERS[k];
+    const m = String(w.word).toUpperCase().match(/[A-Z]/);
+    return m ? m[0] : "";
+  }
+  function gameWords() {
+    return MODE === "abc" ? words.filter((w) => inRange(letterOfWord(w))) : words;
+  }
+  function renderRange() {
+    const bar = $("#rangeBar");
+    if (!bar)
+      return;
+    bar.hidden = MODE !== "abc";
+    if (MODE !== "abc")
+      return;
+    const r = RL();
+    $("#rFrom").value = r[0];
+    $("#rTo").value = r[r.length - 1];
+    $("#rNow").textContent = "".concat(r.length, " ch\u1EEF: ").concat(r.join(" "));
+    bar.querySelectorAll("[data-to]").forEach((b) => b.setAttribute("aria-pressed", String(r[0] === "A" && r[r.length - 1] === b.dataset.to)));
+  }
+  function setRange(from, to) {
+    let a = LETTERS.indexOf(from), b = LETTERS.indexOf(to);
+    if (a > b)
+      [a, b] = [b, a];
+    if (b - a < 1) {
+      if (b < 25)
+        b = a + 1;
+      else
+        a = b - 1;
+    }
+    abcRange = [LETTERS[a], LETTERS[b]];
+    lsSet("ab-range", abcRange);
+    renderRange();
+    lastSig = "";
+    onWords();
+  }
+  (function initRangeBar() {
+    const opts = LETTERS.map((L) => '<option value="'.concat(L, '">').concat(L, "</option>")).join("");
+    $("#rFrom").innerHTML = opts;
+    $("#rTo").innerHTML = opts;
+    $("#rFrom").onchange = () => setRange($("#rFrom").value, $("#rTo").value);
+    $("#rTo").onchange = () => setRange($("#rFrom").value, $("#rTo").value);
+    $("#rangeBar").querySelectorAll("[data-to]").forEach((b) => b.onclick = () => setRange("A", b.dataset.to));
+  })();
   const forWord = ([L, w]) => L === "X" ? "".concat(L, " is in ").concat(w) : "".concat(L, " is for ").concat(w);
   const sayLetter = (L, extra) => speak(LN[L] + (extra ? ". " + extra : ""), 0.8);
   function letterOpts(L, n = 4) {
-    const near = shuffle((LOOKALIKE[L] || "").split("")).slice(0, 2);
-    const rest = shuffle(LETTERS.filter((x) => x !== L && !near.includes(x)));
+    const pool = RL();
+    n = Math.min(n, pool.length);
+    const near = shuffle((LOOKALIKE[L] || "").split("").filter((x) => pool.includes(x))).slice(0, 2);
+    const rest = shuffle(pool.filter((x) => x !== L && !near.includes(x)));
     return shuffle([L, ...near, ...rest].slice(0, n));
+  }
+  function rangeQuestions(n) {
+    const r = RL();
+    let out = [];
+    while (out.length < n)
+      out = out.concat(shuffle(r));
+    return out.slice(0, n);
   }
   function wordHTML([L, w]) {
     const k = L === "X" ? w.toUpperCase().lastIndexOf("X") : 0;
@@ -1876,17 +1955,18 @@ if (!Array.prototype.flatMap) {
     }
   }
   function Board() {
-    play.innerHTML = '\n    <div class="abc-hero" id="hero"><span class="note">B\u1EA5m v\xE0o m\u1ED9t ch\u1EEF c\xE1i \u0111\u1EC3 nghe \u0111\u1ECDc.</span></div>\n    <div class="abc-grid">'.concat(ABC.map(([L], i) => '<button class="abc-tile c'.concat(i % 6, '" data-i="').concat(i, '" aria-label="').concat(L, '">').concat(L, "<small>").concat(L.toLowerCase(), "</small></button>")).join(""), '</div>\n    <div class="row" style="justify-content:center"><button class="btn primary" id="sing">\u{1F50A} \u0110\u1ECDc c\u1EA3 b\u1EA3ng ch\u1EEF c\xE1i</button><button class="btn" id="stop">D\u1EEBng</button></div>');
+    const r = RL(), rows = ABC.filter((a) => r.includes(a[0]));
+    play.innerHTML = '\n    <div class="abc-hero" id="hero"><span class="note">B\u1EA5m v\xE0o m\u1ED9t ch\u1EEF c\xE1i \u0111\u1EC3 nghe \u0111\u1ECDc.</span></div>\n    <div class="abc-grid">'.concat(rows.map((a, i) => '<button class="abc-tile c'.concat(LETTERS.indexOf(a[0]) % 6, '" data-i="').concat(i, '" aria-label="').concat(a[0], '">').concat(a[0], "<small>").concat(a[0].toLowerCase(), "</small></button>")).join(""), '</div>\n    <div class="row" style="justify-content:center"><button class="btn primary" id="sing">\u{1F50A} \u0110\u1ECDc ').concat(r[0], " \u2013 ").concat(r[r.length - 1], '</button><button class="btn" id="stop">D\u1EEBng</button></div>');
     const tiles = [...play.querySelectorAll(".abc-tile")];
     function show(i, talk = true) {
-      const a = ABC[i];
+      const a = rows[i];
       tiles.forEach((t, k) => t.classList.toggle("on", k === i));
       $("#hero").innerHTML = '<div class="abc-big">'.concat(a[0]).concat(a[0].toLowerCase(), '</div>\n      <div style="display:flex;flex-direction:column;align-items:center;gap:4px"><div class="pic xl wiggle"><span class="emo">').concat(a[2], '</span></div><div class="abc-word">').concat(wordHTML(a), "</div></div>");
       if (talk)
         sayLetter(a[0], forWord(a) + ".");
     }
     tiles.forEach((t) => t.onclick = () => show(+t.dataset.i));
-    $("#sing").onclick = () => speakQueue(LETTERS.map((L) => LN[L]), (i) => show(i, false));
+    $("#sing").onclick = () => speakQueue(rows.map((a) => LN[a[0]]), (i) => show(i, false));
     $("#stop").onclick = stopSpeaking;
     cleanup = stopSpeaking;
   }
@@ -1895,7 +1975,7 @@ if (!Array.prototype.flatMap) {
       play.innerHTML = '<div class="empty">Tr\xECnh duy\u1EC7t n\xE0y kh\xF4ng ph\xE1t \u0111\u01B0\u1EE3c \xE2m thanh. H\xE3y th\u1EED Chrome ho\u1EB7c Edge.</div>';
       return;
     }
-    const N = 10, qs = shuffle(LETTERS).slice(0, N);
+    const N = 10, qs = rangeQuestions(N);
     let i = 0, score = 0;
     function draw() {
       if (i >= N)
@@ -1931,9 +2011,10 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function CaseMatch() {
-    const set = shuffle(LETTERS).slice(0, 6), left = shuffle(set), right = shuffle(set);
+    const k = Math.min(6, RL().length);
+    const set = shuffle(RL()).slice(0, k), left = shuffle(set), right = shuffle(set);
     let sel = null, matched = 0, tries = 0;
-    play.innerHTML = header("N\u1ED1i ch\u1EEF in hoa v\u1EDBi ch\u1EEF th\u01B0\u1EDDng.", '<span id="ms">0 / 6</span>') + '\n    <div class="match">\n      <div class="mcol">'.concat(left.map((L) => '<button class="mi w abc-mi" data-id="'.concat(L, '">').concat(L, "</button>")).join(""), '</div>\n      <div class="mcol">').concat(right.map((L) => '<button class="mi d abc-mi" data-id="'.concat(L, '">').concat(L.toLowerCase(), "</button>")).join(""), "</div>\n    </div>");
+    play.innerHTML = header("N\u1ED1i ch\u1EEF in hoa v\u1EDBi ch\u1EEF th\u01B0\u1EDDng.", '<span id="ms">0 / '.concat(k, "</span>")) + '\n    <div class="match">\n      <div class="mcol">'.concat(left.map((L) => '<button class="mi w abc-mi" data-id="'.concat(L, '">').concat(L, "</button>")).join(""), '</div>\n      <div class="mcol">').concat(right.map((L) => '<button class="mi d abc-mi" data-id="'.concat(L, '">').concat(L.toLowerCase(), "</button>")).join(""), "</div>\n    </div>");
     play.querySelectorAll(".mi.w").forEach((b) => b.onclick = () => {
       if (b.classList.contains("done"))
         return;
@@ -1953,9 +2034,9 @@ if (!Array.prototype.flatMap) {
         sel = null;
         matched++;
         beep(true);
-        $("#ms").textContent = "".concat(matched, " / 6");
-        if (matched === 6)
-          later(() => finish("N\u1ED1i xong!", "6 c\u1EB7p trong ".concat(tries, " l\u01B0\u1EE3t"), CaseMatch), 600);
+        $("#ms").textContent = "".concat(matched, " / ").concat(k);
+        if (matched === k)
+          later(() => finish("N\u1ED1i xong!", "".concat(k, " c\u1EB7p trong ").concat(tries, " l\u01B0\u1EE3t"), CaseMatch), 600);
       } else {
         beep(false);
         anim(b, "shake");
@@ -1963,13 +2044,20 @@ if (!Array.prototype.flatMap) {
     });
   }
   function FirstLetter() {
-    const N = 8, qs = shuffle(ABC.filter((a) => a[0] !== "X")).slice(0, N);
+    let pool = ABC.filter((a) => a[0] !== "X" && inRange(a[0]));
+    if (!pool.length)
+      pool = ABC.filter((a) => inRange(a[0]));
+    const N = Math.min(8, Math.max(pool.length, 4));
+    let qs = [];
+    while (qs.length < N)
+      qs = qs.concat(shuffle(pool));
+    qs = qs.slice(0, N);
     let i = 0, score = 0;
     function draw() {
       if (i >= N)
         return finish("Gi\u1ECFi l\u1EAFm!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), FirstLetter);
       const a = qs[i], [L, w, e] = a, opts = letterOpts(L);
-      play.innerHTML = header("C\xE2u ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n      <div class="bar"><i style="width:'.concat(i / N * 100, '%"></i></div>\n      <div class="prompt"><span class="lbl">T\u1EEB n\xE0y b\u1EAFt \u0111\u1EA7u b\u1EB1ng ch\u1EEF c\xE1i n\xE0o?</span><div class="pic xl wiggle"><span class="emo">').concat(e, '</span></div>\n        <div class="abc-word" id="wd"><span class="blank-l">?</span>').concat(esc(w.slice(1)), '</div><button class="btn small" id="say">\u{1F50A} Nghe t\u1EEB</button></div>\n      <div class="opts four">').concat(opts.map((o) => '<button class="opt en abc-opt" data-v="'.concat(o, '">').concat(o.toLowerCase(), "</button>")).join(""), '</div>\n      <div class="feedback" id="fb"></div>');
+      play.innerHTML = header("C\xE2u ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n      <div class="bar"><i style="width:'.concat(i / N * 100, '%"></i></div>\n      <div class="prompt"><span class="lbl">T\u1EEB n\xE0y b\u1EAFt \u0111\u1EA7u b\u1EB1ng ch\u1EEF c\xE1i n\xE0o?</span><div class="pic xl wiggle"><span class="emo">').concat(e, '</span></div>\n        <div class="abc-word" id="wd">').concat(L === "X" ? wordHTML(a).replace(/<b>.*?<\/b>/, '<span class="blank-l">?</span>') : '<span class="blank-l">?</span>'.concat(esc(w.slice(1))), '</div><button class="btn small" id="say">\u{1F50A} Nghe t\u1EEB</button></div>\n      <div class="opts four">').concat(opts.map((o) => '<button class="opt en abc-opt" data-v="'.concat(o, '">').concat(o.toLowerCase(), "</button>")).join(""), '</div>\n      <div class="feedback" id="fb"></div>');
       $("#say").onclick = () => speak(w);
       later(() => speak(w), 250);
       play.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
@@ -1999,15 +2087,17 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function MissingLetter() {
-    const N = 8;
+    const N = 8, r = RL(), len = Math.min(5, r.length);
     let i = 0, score = 0;
     function draw() {
       if (i >= N)
         return finish("Thu\u1ED9c b\u1EA3ng ch\u1EEF c\xE1i r\u1ED3i!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), MissingLetter);
-      const s = rnd(0, 21), seq = LETTERS.slice(s, s + 5), hole = rnd(1, 4), L = seq[hole];
+      const s = rnd(0, r.length - len), seq = r.slice(s, s + len), hole = rnd(1, len - 1), L = seq[hole];
       const lower = Math.random() < 0.4;
       const fmt = (x) => lower ? x.toLowerCase() : x;
-      const opts = shuffle([L, ...shuffle(LETTERS.filter((x) => x !== L && !seq.includes(x)).slice(0, 12)).slice(0, 1), ...shuffle(seq.filter((x) => x !== L)).slice(0, 2)]);
+      const outside = shuffle(r.filter((x) => !seq.includes(x)));
+      const inside = shuffle(seq.filter((x) => x !== L));
+      const opts = shuffle([L, ...outside.slice(0, 1), ...inside].slice(0, Math.min(4, r.length)));
       play.innerHTML = header("C\xE2u ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n      <div class="bar"><i style="width:'.concat(i / N * 100, '%"></i></div>\n      <div class="prompt"><span class="lbl">Ch\u1EEF c\xE1i n\xE0o c\xF2n thi\u1EBFu?</span>\n        <div class="seq">').concat(seq.map((x, k) => k === hole ? '<span class="seq-c hole" id="hole">?</span>' : '<span class="seq-c">'.concat(fmt(x), "</span>")).join(""), '</div></div>\n      <div class="opts four">').concat(opts.map((o) => '<button class="opt en abc-opt" data-v="'.concat(o, '">').concat(fmt(o), "</button>")).join(""), '</div>\n      <div class="feedback" id="fb"></div>');
       play.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
         const ok = b.dataset.v === L;
@@ -2037,15 +2127,17 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function AbcOrder() {
-    const N = 6;
+    const N = 6, k = Math.min(5, RL().length);
     let i = 0, score = 0;
     function draw() {
       if (i >= N)
         return finish("X\u1EBFp \u0111\xFAng th\u1EE9 t\u1EF1!", "".concat(score, " / ").concat(N, " l\u01B0\u1EE3t kh\xF4ng sai"), AbcOrder);
-      const s = rnd(0, 16), pick = shuffle(LETTERS.slice(s, s + 10)).slice(0, 5).sort();
-      const tiles = shuffle(pick);
+      const pick = shuffle(RL()).slice(0, k).sort();
+      let tiles = shuffle(pick);
+      for (let t = 0; t < 5 && tiles.join("") === pick.join(""); t++)
+        tiles = shuffle(pick);
       let next = 0, slip = false;
-      play.innerHTML = header("L\u01B0\u1EE3t ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n      <div class="prompt"><span class="lbl">B\u1EA5m c\xE1c ch\u1EEF c\xE1i theo th\u1EE9 t\u1EF1 A B C</span>\n        <div class="seq" id="seq">'.concat(pick.map((_, k) => '<span class="seq-c hole" data-k="'.concat(k, '">&nbsp;</span>')).join(""), '</div></div>\n      <div class="wtiles">').concat(tiles.map((L) => '<button class="wtile abc-wt" data-v="'.concat(L, '">').concat(L, "</button>")).join(""), '</div>\n      <div class="feedback" id="fb"></div>');
+      play.innerHTML = header("L\u01B0\u1EE3t ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n      <div class="prompt"><span class="lbl">B\u1EA5m c\xE1c ch\u1EEF c\xE1i theo th\u1EE9 t\u1EF1 A B C</span>\n        <div class="seq" id="seq">'.concat(pick.map((_, n) => '<span class="seq-c hole" data-k="'.concat(n, '">&nbsp;</span>')).join(""), '</div></div>\n      <div class="wtiles">').concat(tiles.map((L) => '<button class="wtile abc-wt" data-v="'.concat(L, '">').concat(L, "</button>")).join(""), '</div>\n      <div class="feedback" id="fb"></div>');
       play.querySelectorAll(".wtile").forEach((b) => b.onclick = () => {
         if (b.dataset.v === pick[next]) {
           const slot = play.querySelector('[data-k="'.concat(next, '"]'));
@@ -2081,7 +2173,7 @@ if (!Array.prototype.flatMap) {
     play.innerHTML = '<div class="empty"><h2 style="font-size:28px">B\u1EAFn b\xF3ng ch\u1EEF c\xE1i</h2><p>Nghe ch\u1EEF c\xE1i r\u1ED3i b\u1EA5m v\xE0o qu\u1EA3 b\xF3ng c\xF3 ch\u1EEF \u0111\xF3. C\xF3 45 gi\xE2y!</p><p class="score">K\u1EF7 l\u1EE5c: '.concat(best, '</p><button class="btn primary" id="go" style="font-size:20px;padding:14px 28px">B\u1EAFt \u0111\u1EA7u!</button></div>');
     $("#go").onclick = run;
     function run() {
-      let score = 0, target = null;
+      let score = 0, target = null, last = null;
       const end = Date.now() + 45e3;
       play.innerHTML = '<div class="row between"><span class="timer" id="tm">45</span><button class="btn" id="again2">\u{1F50A} Nghe l\u1EA1i</button><span class="score" style="font-size:22px">\u2B50 <span id="sc">0</span></span></div>\n      <div class="sky" id="sky"></div>';
       const tick = setInterval(() => {
@@ -2103,8 +2195,12 @@ if (!Array.prototype.flatMap) {
       cleanup = () => clearInterval(tick);
       $("#again2").onclick = () => target && sayLetter(target);
       function wave() {
-        target = LETTERS[rnd(0, 25)];
-        const others = shuffle(LETTERS.filter((x) => x !== target)).slice(0, 5);
+        const r = RL();
+        do {
+          target = r[rnd(0, r.length - 1)];
+        } while (r.length > 1 && target === last);
+        last = target;
+        const others = shuffle(r.filter((x) => x !== target)).slice(0, 5);
         const set = shuffle([target, ...others]);
         const cols = shuffle([0, 1, 2, 3, 4, 5]);
         $("#sky").innerHTML = set.map((L, k) => {
@@ -2130,16 +2226,15 @@ if (!Array.prototype.flatMap) {
     }
   }
   function Hunt() {
-    const N = 5;
+    const N = 5, targets = rangeQuestions(N);
     let i = 0, total = 0;
     function draw() {
       if (i >= N)
         return finish("M\u1EAFt tinh qu\xE1!", "T\xECm \u0111\u01B0\u1EE3c ".concat(total, " ch\u1EEF c\xE1i"), Hunt);
-      const L = LETTERS[rnd(0, 25)], k = rnd(3, 5);
-      const look = (LOOKALIKE[L] || "").split("");
-      const fill = Array.from({ length: 20 - k }, () => Math.random() < 0.5 && look.length ? look[rnd(0, look.length - 1)] : LETTERS[rnd(0, 25)]).filter((x) => x !== L);
-      while (fill.length < 20 - k)
-        fill.push(LETTERS.filter((x) => x !== L)[rnd(0, 24)]);
+      const r = RL(), L = targets[i], k = rnd(3, 5);
+      const others = r.filter((x) => x !== L);
+      const look = (LOOKALIKE[L] || "").split("").filter((x) => others.includes(x));
+      const fill = Array.from({ length: 20 - k }, () => look.length && Math.random() < 0.4 ? look[rnd(0, look.length - 1)] : others[rnd(0, others.length - 1)]);
       const cells = shuffle([...Array(k).fill(L), ...fill]).map((x) => Math.random() < 0.4 ? x.toLowerCase() : x);
       let found = 0;
       play.innerHTML = header("L\u01B0\u1EE3t ".concat(i + 1, " / ").concat(N), 'T\xECm \u0111\u01B0\u1EE3c: <span id="fd">0</span> / '.concat(k)) + '\n      <div class="prompt"><span class="lbl">T\xECm t\u1EA5t c\u1EA3 ch\u1EEF (in hoa v\xE0 in th\u01B0\u1EDDng)</span><div class="abc-big" style="font-size:72px">'.concat(L).concat(L.toLowerCase(), '</div></div>\n      <div class="hunt">').concat(cells.map((c) => '<button class="hl">'.concat(c, "</button>")).join(""), "</div>");
@@ -2169,7 +2264,7 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function Picture() {
-    const withPic = words.filter(hasPic);
+    const withPic = gameWords().filter(hasPic);
     const qs = shuffle(withPic);
     let i = 0, score = 0;
     function draw() {
@@ -2194,7 +2289,7 @@ if (!Array.prototype.flatMap) {
   }
   function Quiz() {
     let mode = lsGet("mw-quiz-mode", "mix");
-    const qs = shuffle(words);
+    const qs = shuffle(gameWords());
     let i = 0, score = 0;
     function draw() {
       if (i >= qs.length)
@@ -2229,7 +2324,7 @@ if (!Array.prototype.flatMap) {
       play.innerHTML = '<div class="empty">Tr\xECnh duy\u1EC7t n\xE0y kh\xF4ng ph\xE1t \u0111\u01B0\u1EE3c \xE2m thanh. H\xE3y th\u1EED Chrome ho\u1EB7c Edge.</div>';
       return;
     }
-    const qs = shuffle(words);
+    const qs = shuffle(gameWords());
     let i = 0, score = 0;
     function draw() {
       if (i >= qs.length)
@@ -2255,7 +2350,7 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function Spell() {
-    const qs = shuffle(words);
+    const qs = shuffle(gameWords());
     let i = 0, score = 0;
     function draw() {
       if (i >= qs.length)
@@ -2296,7 +2391,7 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function Scramble() {
-    const qs = shuffle(words);
+    const qs = shuffle(gameWords());
     let i = 0, score = 0;
     function draw() {
       if (i >= qs.length)
@@ -2377,7 +2472,7 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function Guess() {
-    const qs = shuffle(words);
+    const qs = shuffle(gameWords());
     let i = 0, score = 0;
     function draw() {
       if (i >= qs.length)
@@ -2432,7 +2527,7 @@ if (!Array.prototype.flatMap) {
     draw();
   }
   function Memory() {
-    const set = shuffle(words).slice(0, 6);
+    const set = shuffle(gameWords()).slice(0, 6);
     const cards = shuffle(set.flatMap((w) => [{ id: w.id, t: "en", label: w.word, html: esc(w.word) }, { id: w.id, t: "vi", label: vi(w), html: "<div>".concat(pic(w, "sm")).concat(esc(vi(w)), "</div>") }]));
     let open = [], moves = 0, found = 0, lock = false, start = Date.now();
     play.innerHTML = header("L\u1EADt 2 th\u1EBB: t\xECm t\u1EEB ti\u1EBFng Anh v\xE0 ngh\u0129a c\u1EE7a n\xF3", '<span id="mv">0 l\u01B0\u1EE3t</span>') + '\n    <div class="mem">'.concat(cards.map((c, k) => '<button class="mc" data-k="'.concat(k, '" aria-label="Th\u1EBB ').concat(k + 1, '"><div class="in"><div class="fa bk">?</div><div class="fa fr ').concat(c.t, '">').concat(c.html, "</div></div></button>")).join(""), '</div>\n    <div class="feedback" id="fb"></div>');
@@ -2469,7 +2564,7 @@ if (!Array.prototype.flatMap) {
     });
   }
   function Match() {
-    const set = shuffle(words).slice(0, 6);
+    const set = shuffle(gameWords()).slice(0, 6);
     const left = shuffle(set), right = shuffle(set);
     let sel = null, matched = 0, tries = 0;
     play.innerHTML = header("Ch\u1ECDn m\u1ED9t t\u1EEB, r\u1ED3i ch\u1ECDn ngh\u0129a \u0111\xFAng c\u1EE7a n\xF3.", '<span id="ms">0 / '.concat(set.length, "</span>")) + '\n    <div class="match">\n      <div class="mcol">'.concat(left.map((w) => '<button class="mi w" data-id="'.concat(esc(w.id), '">').concat(esc(w.word), "</button>")).join(""), '</div>\n      <div class="mcol">').concat(right.map((w) => '<button class="mi d row" style="gap:8px;flex-wrap:nowrap" data-id="'.concat(esc(w.id), '">').concat(pic(w, "sm"), "<span>").concat(esc(vi(w)), "</span></button>")).join(""), "</div>\n    </div>");
@@ -2523,7 +2618,7 @@ if (!Array.prototype.flatMap) {
       cleanup = () => clearInterval(tick);
       function next() {
         if (!pool.length)
-          pool = shuffle(words);
+          pool = shuffle(gameWords());
         const w = pool.pop();
         play.innerHTML = '\n        <div class="row between"><span class="timer" id="tm">'.concat(left, '</span><span class="score" style="font-size:22px">\u2713 ').concat(score, " &nbsp; \u2717 ").concat(wrong, "</span></div>\n        ").concat(mcRound({ w, promptHTML: '<span class="lbl">T\u1EEB ti\u1EBFng Anh n\xE0o c\xF3 ngh\u0129a l\xE0</span><div class="vi-word">'.concat(esc(vi(w)), "</div>"), opts: wordOpts(w), isEn: true, label: (o) => o.word }));
         wireMC(w, (ok) => {
@@ -2548,7 +2643,7 @@ if (!Array.prototype.flatMap) {
     }
   }
   function Wheel() {
-    let pool = words.slice(), angle = 0, spinning = false, removeUsed = lsGet("mw-wheel-remove", true);
+    let pool = gameWords().slice(), angle = 0, spinning = false, removeUsed = lsGet("mw-wheel-remove", true);
     play.innerHTML = '\n    <div class="row between"><span class="muted">Quay \u0111\u1EC3 ch\u1ECDn t\u1EEB, m\u1EDDi m\u1ED9t h\u1ECDc sinh tr\u1EA3 l\u1EDDi ngh\u0129a.</span>\n      <label class="note row" style="gap:6px"><input type="checkbox" id="wheelRm" '.concat(removeUsed ? "checked" : "", '> B\u1ECF t\u1EEB \u0111\xE3 quay</label></div>\n    <div class="wheel-box"><canvas id="wh"></canvas><div class="pin"></div></div>\n    <div class="row" style="justify-content:center"><button class="btn primary" id="spin" style="font-size:20px;padding:14px 32px">Quay!</button><button class="btn" id="resetW">\u0110\u1EB7t l\u1EA1i</button></div>\n    <div id="res" class="prompt" hidden></div>');
     const cv = $("#wh"), ctx = cv.getContext("2d");
     const cs = getComputedStyle(document.documentElement);
@@ -2618,7 +2713,7 @@ if (!Array.prototype.flatMap) {
       lsSet("mw-wheel-remove", removeUsed);
     };
     $("#resetW").onclick = () => {
-      pool = words.slice();
+      pool = gameWords().slice();
       $("#res").hidden = true;
       drawW();
     };
