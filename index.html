@@ -1858,7 +1858,7 @@ if (!Array.prototype.flatMap) {
     ["Z", "zebra", "\u{1F993}"]
   ];
   const LETTERS = ABC.map((x) => x[0]);
-  const LN = { A: "ay", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "jee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "el", M: "em", N: "en", O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you", V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee" };
+  const LN = { A: "A", B: "bee", C: "see", D: "dee", E: "ee", F: "ef", G: "jee", H: "aitch", I: "eye", J: "jay", K: "kay", L: "el", M: "em", N: "en", O: "oh", P: "pee", Q: "cue", R: "are", S: "ess", T: "tee", U: "you", V: "vee", W: "double you", X: "ex", Y: "why", Z: "zee" };
   const LOOKALIKE = { B: "DPR", D: "BPO", P: "BDR", Q: "OG", O: "QCD", C: "GO", G: "CQ", E: "FB", F: "EP", M: "NW", N: "MH", W: "MV", V: "WY", U: "VO", I: "LJ", J: "IL", L: "IT", T: "LI", K: "XR", X: "KY", Y: "VX", Z: "SN", S: "ZC", H: "NA", A: "HR", R: "PB" };
   let abcRange = lsGet("ab-range", ["A", "Z"]);
   if (!Array.isArray(abcRange) || !LETTERS.includes(abcRange[0]) || !LETTERS.includes(abcRange[1]))
@@ -2238,7 +2238,7 @@ if (!Array.prototype.flatMap) {
       const cells = shuffle([...Array(k).fill(L), ...fill]).map((x) => Math.random() < 0.4 ? x.toLowerCase() : x);
       let found = 0;
       play.innerHTML = header("L\u01B0\u1EE3t ".concat(i + 1, " / ").concat(N), 'T\xECm \u0111\u01B0\u1EE3c: <span id="fd">0</span> / '.concat(k)) + '\n      <div class="prompt"><span class="lbl">T\xECm t\u1EA5t c\u1EA3 ch\u1EEF (in hoa v\xE0 in th\u01B0\u1EDDng)</span><div class="abc-big" style="font-size:72px">'.concat(L).concat(L.toLowerCase(), '</div></div>\n      <div class="hunt">').concat(cells.map((c) => '<button class="hl">'.concat(c, "</button>")).join(""), "</div>");
-      later(() => sayLetter(L, "Find ".concat(LN[L], ".")), 250);
+      later(() => sayLetter(L, "Find the letter ".concat(LN[L], ".")), 250);
       play.querySelectorAll(".hl").forEach((b) => b.onclick = () => {
         if (b.classList.contains("found"))
           return;
