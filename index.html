@@ -776,14 +776,61 @@ if (!Array.prototype.flatMap) {
     ["number", "s\u1ED1", "\u{1F522}"]
   ];
   const EN_WORDS = [
-    ["wood", "g\u1ED7"],
-    ["metal", "kim lo\u1EA1i"],
-    ["fabric", "v\u1EA3i"],
-    ["glass", "th\u1EE7y tinh, k\xEDnh"],
-    ["paper", "gi\u1EA5y"],
-    ["plastic", "nh\u1EF1a"],
-    ["rock", "\u0111\xE1"],
-    ["water", "n\u01B0\u1EDBc"],
+    /* Unit 1 – Who are you? */
+    ["name", "t\xEAn", "\u{1F3F7}\uFE0F"],
+    ["brother", "anh trai, em trai", "\u{1F466}"],
+    ["sister", "ch\u1ECB g\xE1i, em g\xE1i", "\u{1F467}"],
+    ["friend", "b\u1EA1n b\xE8", "\u{1F9D1}\u200D\u{1F91D}\u200D\u{1F9D1}"],
+    ["school", "tr\u01B0\u1EDDng h\u1ECDc", "\u{1F3EB}"],
+    ["video game", "tr\xF2 ch\u01A1i \u0111i\u1EC7n t\u1EED", "\u{1F3AE}"],
+    ["doll", "b\xFAp b\xEA", "\u{1FA86}"],
+    ["animals", "\u0111\u1ED9ng v\u1EADt, con v\u1EADt", "\u{1F43E}"],
+    ["burger", "b\xE1nh hamburger", "\u{1F354}"],
+    ["pizza", "b\xE1nh pizza", "\u{1F355}"],
+    ["blond", "t\xF3c v\xE0ng", "\u{1F471}"],
+    ["color", "m\xE0u s\u1EAFc", "\u{1F3A8}"],
+    ["world", "th\u1EBF gi\u1EDBi", "\u{1F30D}"],
+    ["same", "gi\u1ED1ng nhau", "\u{1F46F}"],
+    ["different", "kh\xE1c nhau", "\u{1F34E}\u{1F34C}"],
+    ["fingerprint", "d\u1EA5u v\xE2n tay", "\u{1F446}"],
+    ["head", "c\xE1i \u0111\u1EA7u", "\u{1F642}"],
+    ["eye", "con m\u1EAFt", "\u{1F441}\uFE0F"],
+    ["ear", "c\xE1i tai", "\u{1F442}"],
+    ["nose", "c\xE1i m\u0169i", "\u{1F443}"],
+    ["mouth", "c\xE1i mi\u1EC7ng", "\u{1F444}"],
+    ["hand", "b\xE0n tay", "\u270B"],
+    ["leg", "c\xE1i ch\xE2n", "\u{1F9B5}"],
+    ["children", "tr\u1EBB em", "\u{1F9D2}"],
+    ["fly", "bay", "\u{1F54A}\uFE0F"],
+    ["read", "\u0111\u1ECDc", "\u{1F4D6}"],
+    ["do gymnastics", "t\u1EADp th\u1EC3 d\u1EE5c d\u1EE5ng c\u1EE5", "\u{1F938}"],
+    ["draw", "v\u1EBD", "\u{1F58D}\uFE0F"],
+    ["love", "y\xEAu, th\xEDch", "\u2764\uFE0F"],
+    /* Unit 2 – What is your identity? */
+    ["grandpa", "\xF4ng", "\u{1F474}"],
+    ["grandma", "b\xE0", "\u{1F475}"],
+    ["mom", "m\u1EB9", "\u{1F469}"],
+    ["dad", "b\u1ED1", "\u{1F468}"],
+    ["wife", "v\u1EE3", "\u{1F470}"],
+    ["husband", "ch\u1ED3ng", "\u{1F935}"],
+    ["daughter", "con g\xE1i", "\u{1F469}\u200D\u{1F467}"],
+    ["son", "con trai", "\u{1F468}\u200D\u{1F466}"],
+    ["dentist", "nha s\u0129", "\u{1F9B7}"],
+    ["pilot", "phi c\xF4ng", "\u{1F9D1}\u200D\u2708\uFE0F"],
+    ["photos", "nh\u1EEFng b\u1EE9c \u1EA3nh", "\u{1F4F7}"],
+    ["bedroom", "ph\xF2ng ng\u1EE7", "\u{1F6CF}\uFE0F"],
+    ["student", "h\u1ECDc sinh", "\u{1F9D1}\u200D\u{1F393}"],
+    ["T-shirt", "\xE1o ph\xF4ng", "\u{1F455}"],
+    ["baseball", "b\xF3ng ch\xE0y", "\u26BE"],
+    ["violin", "\u0111\xE0n vi-\xF4-l\xF4ng", "\u{1F3BB}"],
+    ["bike", "xe \u0111\u1EA1p", "\u{1F6B2}"],
+    ["funny", "vui t\xEDnh, h\xE0i h\u01B0\u1EDBc", "\u{1F602}"],
+    ["kind", "t\u1ED1t b\u1EE5ng", "\u{1F917}"],
+    ["calm", "b\xECnh t\u0129nh, \u0111i\u1EC1m t\u0129nh", "\u{1F60C}"],
+    ["friendly", "th\xE2n thi\u1EC7n", "\u{1F60A}"],
+    ["spider", "con nh\u1EC7n", "\u{1F577}\uFE0F"],
+    ["duck", "con v\u1ECBt", "\u{1F986}"],
+    /* Unit 4 */
     ["forest", "khu r\u1EEBng", "\u{1F332}"],
     ["plant", "c\xE2y, th\u1EF1c v\u1EADt", "\u{1F331}"],
     ["bear", "con g\u1EA5u", "\u{1F43B}"],
@@ -791,6 +838,7 @@ if (!Array.prototype.flatMap) {
     ["rabbit", "con th\u1ECF", "\u{1F430}"],
     ["squirrel", "con s\xF3c", "\u{1F43F}\uFE0F"]
   ];
+  const EN_REMOVED = ["wood", "metal", "fabric", "glass", "paper", "plastic", "rock", "water"];
   const ABC_WORDS = [
     ["apple", "qu\u1EA3 t\xE1o", "\u{1F34E}"],
     ["ball", "qu\u1EA3 b\xF3ng", "\u26BD"],
@@ -900,6 +948,19 @@ if (!Array.prototype.flatMap) {
     }
     const mkDefaults = () => DEFAULT_WORDS.map(([word, meaning, emoji], i) => __spreadProps(__spreadValues({ id: slug(word), word, meaning }, emoji ? { emoji } : {}), { createdAt: i }));
     const seenKey = LS + "-defaults-seen";
+    const rmKey = LS + "-removed-v1";
+    if (MODE === "en" && !lsGet(rmKey, false)) {
+      const saved0 = lsGet(LS, null);
+      if (saved0) {
+        const kept = saved0.filter((w) => !EN_REMOVED.includes(w.id));
+        if (kept.length !== saved0.length)
+          try {
+            localStorage.setItem(LS, JSON.stringify(kept));
+          } catch (e) {
+          }
+      }
+      lsSet(rmKey, true);
+    }
     if (!words.length) {
       const saved = lsGet(LS, null);
       if (!saved)
@@ -911,7 +972,7 @@ if (!Array.prototype.flatMap) {
         if (fresh.length) {
           words = words.concat(fresh.map((w, k) => __spreadProps(__spreadValues({}, w), { createdAt: Date.now() + k })));
           persist();
-          setStatus("\u0110\xE3 th\xEAm ".concat(fresh.length, " t\u1EEB m\u1EDBi: ").concat(fresh.map((w) => w.word).join(", "), "."));
+          setStatus(fresh.length > 8 ? "\u0110\xE3 th\xEAm ".concat(fresh.length, " t\u1EEB m\u1EDBi v\xE0o Kho t\u1EEB v\u1EF1ng.") : "\u0110\xE3 th\xEAm ".concat(fresh.length, " t\u1EEB m\u1EDBi: ").concat(fresh.map((w) => w.word).join(", "), "."));
           setTimeout(() => setStatus(""), 5e3);
         }
       }
