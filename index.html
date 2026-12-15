@@ -254,6 +254,19 @@ details.add[open] summary{margin-bottom:12px}
 .opt.tf{font-size:24px;padding:20px}
 
 /* alphabet */
+.games.en{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){.games.en{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opts.three .opt{font-size:30px;padding:12px}
+.opts .gram-opt{font-size:24px;padding:12px;text-transform:none}
+.opts.three .gram-opt{font-size:30px}
+.opts.gram-long{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.gram-long .gram-opt{font-size:20px}
+@media (max-width:480px){.opts.gram-long{grid-template-columns:1fr}}
+.gram-pic .emo{white-space:nowrap;letter-spacing:-.1em}
+.hl-be{color:var(--s4);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
+.sent-end{align-self:flex-end;font-family:var(--display);font-weight:800;font-size:28px;padding:0 2px 6px}
+.gram-mi{font-family:var(--display);font-weight:800}
 .games.abc{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:560px){.games.abc{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .abc-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
@@ -589,8 +602,8 @@ if (!Array.prototype.flatMap) {
     return rank(voices.filter((v) => FEMALE.test(v.name) && !CHILD.test(v.name))) || rank(voices.filter((v) => !MALE.test(v.name))) || voices[0];
   }
   function effRate(text, rate) {
-    const short = !/\s/.test(String(text).trim()) && String(text).length <= 12;
-    return rate / 0.85 * SPEED[speedPref] * (short ? 0.88 : 1);
+    const short2 = !/\s/.test(String(text).trim()) && String(text).length <= 12;
+    return rate / 0.85 * SPEED[speedPref] * (short2 ? 0.88 : 1);
   }
   function utter(text, rate = 0.85) {
     const u = new SpeechSynthesisUtterance(text), v = pickVoice();
@@ -869,7 +882,7 @@ if (!Array.prototype.flatMap) {
   ];
   let DEFAULT_WORDS = EN_WORDS;
   const MODES = {
-    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "11 tr\xF2 ch\u01A1i \xF4n t\u1EEB v\u1EF1ng ti\u1EBFng Anh cho c\u1EA3 l\u1EDBp." },
+    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "T\u1EEB v\u1EF1ng v\xE0 ng\u1EEF ph\xE1p Unit 1\u20132: 6 tr\xF2 ng\u1EEF ph\xE1p, 11 tr\xF2 t\u1EEB v\u1EF1ng." },
     abc: { LS: "alphabet-local", words: ABC_WORDS, gameKey: "ab-game", def: "board", h1: "Alphabet", sub: "H\u1ECDc b\u1EA3ng ch\u1EEF c\xE1i A\u2013Z: nghe, nh\xECn, t\xECm v\xE0 x\u1EBFp ch\u1EEF." },
     math: { LS: "math-english-local", words: MATH_WORDS, gameKey: "mw-game", def: "countOn", h1: "Math English", sub: "To\xE1n b\u1EB1ng ti\u1EBFng Anh: s\u1ED1 0\u201320, ph\xE9p c\u1ED9ng v\xE0 counting on." }
   };
@@ -1273,6 +1286,12 @@ if (!Array.prototype.flatMap) {
       (_c = (_b = document.documentElement).requestFullscreen) == null ? void 0 : _c.call(_b).catch(() => setStatus("Tr\xECnh duy\u1EC7t n\xE0y kh\xF4ng cho to\xE0n m\xE0n h\xECnh. H\xE3y d\xF9ng ph\xEDm F11."));
   };
   const GAMES = [
+    { id: "beMatch", sec: "en", ic: "\u{1F517}", name: "N\u1ED1i vi\u1EBFt t\u1EAFt", desc: "I am = I'm, He is = He's\u2026", min: 0 },
+    { id: "amIsAre", sec: "en", ic: "\u270D\uFE0F", name: "am \u2013 is \u2013 are", desc: "\u0110i\u1EC1n am, is hay are v\xE0o c\xE2u", min: 0 },
+    { id: "shortForm", sec: "en", ic: "\u2702\uFE0F", name: "Vi\u1EBFt g\u1ECDn", desc: "He is my dad \u2192 He's my dad", min: 0 },
+    { id: "whatWho", sec: "en", ic: "\u2753", name: "What hay Who?", desc: "Ch\u1ECDn c\xE2u h\u1ECFi \u0111\xFAng cho h\xECnh", min: 0 },
+    { id: "askAnswer", sec: "en", ic: "\u{1F4AC}", name: "H\u1ECFi \u2013 \u0111\xE1p", desc: "Who is she? \u2013 She's my mom.", min: 0 },
+    { id: "gramBuild", sec: "en", ic: "\u{1F9E9}", name: "Gh\xE9p c\xE2u", desc: "X\u1EBFp t\u1EEB th\xE0nh c\xE2u \u0111\xFAng", min: 0 },
     { id: "board", sec: "abc", ic: "\u{1F524}", name: "B\u1EA3ng ch\u1EEF c\xE1i", desc: "B\u1EA5m ch\u1EEF \u0111\u1EC3 nghe: A is for apple", min: 0 },
     { id: "listenLetter", sec: "abc", ic: "\u{1F442}", name: "Nghe ch\u1ECDn ch\u1EEF", desc: "Nghe t\xEAn ch\u1EEF c\xE1i, ch\u1ECDn ch\u1EEF \u0111\xFAng", min: 0 },
     { id: "caseMatch", sec: "abc", ic: "\u{1F520}", name: "Hoa \u2013 th\u01B0\u1EDDng", desc: "N\u1ED1i A v\u1EDBi a, B v\u1EDBi b", min: 0 },
@@ -1302,7 +1321,7 @@ if (!Array.prototype.flatMap) {
     { sec: "vocab", id: "wheel", ic: "\u{1F3A1}", name: "V\xF2ng quay", desc: "Quay ch\u1ECDn t\u1EEB, g\u1ECDi h\u1ECDc sinh", min: 2 }
   ];
   function renderGames() {
-    $("#games").innerHTML = { math: [["math", "To\xE1n: ph\xE9p c\u1ED9ng & counting on"], ["vocab", "T\u1EEB v\u1EF1ng: s\u1ED1 0\u201320 v\xE0 t\u1EEB to\xE1n h\u1ECDc"]], abc: [["abc", "Ch\u1EEF c\xE1i A\u2013Z"], ["vocab", "T\u1EEB v\u1EF1ng: A is for apple\u2026"]], en: [["vocab", "Tr\xF2 ch\u01A1i t\u1EEB v\u1EF1ng"]] }[MODE].map(([sec, title]) => '<h3 class="gsec">'.concat(title, '</h3><div class="games ').concat(sec, '">') + GAMES.filter((g) => g.sec === sec).map((g) => '<button class="g" data-g="'.concat(g.id, '" aria-pressed="false"><span class="gi" aria-hidden="true">').concat(g.ic, "</span><b>").concat(g.name, "</b><span>").concat(g.desc, "</span></button>")).join("") + "</div>").join("");
+    $("#games").innerHTML = { math: [["math", "To\xE1n: ph\xE9p c\u1ED9ng & counting on"], ["vocab", "T\u1EEB v\u1EF1ng: s\u1ED1 0\u201320 v\xE0 t\u1EEB to\xE1n h\u1ECDc"]], abc: [["abc", "Ch\u1EEF c\xE1i A\u2013Z"], ["vocab", "T\u1EEB v\u1EF1ng: A is for apple\u2026"]], en: [["en", "Ng\u1EEF ph\xE1p Unit 1\u20132: Verb \u201Cbe\u201D, What / Who"], ["vocab", "Tr\xF2 ch\u01A1i t\u1EEB v\u1EF1ng"]] }[MODE].map(([sec, title]) => '<h3 class="gsec">'.concat(title, '</h3><div class="games ').concat(sec, '">') + GAMES.filter((g) => g.sec === sec).map((g) => '<button class="g" data-g="'.concat(g.id, '" aria-pressed="false"><span class="gi" aria-hidden="true">').concat(g.ic, "</span><b>").concat(g.name, "</b><span>").concat(g.desc, "</span></button>")).join("") + "</div>").join("");
   }
   $("#games").addEventListener("click", (e) => {
     const b = e.target.closest(".g");
@@ -1339,7 +1358,7 @@ if (!Array.prototype.flatMap) {
       play.innerHTML = '<div class="empty"><h2>'.concat(g.name, "</h2><p>Tr\xF2 n\xE0y c\u1EA7n \xEDt nh\u1EA5t ").concat(g.min, " t\u1EEB. Hi\u1EC7n c\xF3 ").concat(gameWords().length, " t\u1EEB").concat(MODE === "abc" ? " cho ch\u1EEF ".concat(RL()[0], "\u2013").concat(RL()[RL().length - 1], ". H\xE3y ch\u1ECDn kho\u1EA3ng ch\u1EEF c\xE1i r\u1ED9ng h\u01A1n ho\u1EB7c ch\u01A1i tr\xF2 ch\u1EEF c\xE1i") : "", ".</p></div>");
       return;
     }
-    ({ board: Board, listenLetter: ListenLetter, caseMatch: CaseMatch, firstLetter: FirstLetter, missingLetter: MissingLetter, abcOrder: AbcOrder, balloon: Balloon, hunt: Hunt, countOn: CountOn, missing: Missing, three: Three, build: Build, readLine: ReadLine, speak: Speak, listenEq: ListenEq, trueFalse: TrueFalse, cards: Cards, picture: Picture, quiz: Quiz, listen: Listen, spell: Spell, scramble: Scramble, guess: Guess, memory: Memory, match: Match, speed: Speed, wheel: Wheel })[game]();
+    ({ beMatch: BeMatch, amIsAre: AmIsAre, shortForm: ShortForm, whatWho: WhatWho, askAnswer: AskAnswer, gramBuild: GramBuild, board: Board, listenLetter: ListenLetter, caseMatch: CaseMatch, firstLetter: FirstLetter, missingLetter: MissingLetter, abcOrder: AbcOrder, balloon: Balloon, hunt: Hunt, countOn: CountOn, missing: Missing, three: Three, build: Build, readLine: ReadLine, speak: Speak, listenEq: ListenEq, trueFalse: TrueFalse, cards: Cards, picture: Picture, quiz: Quiz, listen: Listen, spell: Spell, scramble: Scramble, guess: Guess, memory: Memory, match: Match, speed: Speed, wheel: Wheel })[game]();
   }
   function header(left, right) {
     return '<div class="row between"><span class="muted">'.concat(left, '</span><span class="score">').concat(right != null ? right : "", "</span></div>");
@@ -1887,6 +1906,299 @@ if (!Array.prototype.flatMap) {
         speak("I was on ".concat(NW[a], ". I moved ").concat(NW[b], " ").concat(spaces(b), ". I landed on ").concat(NW[c], ". ").concat(eqSpeech(a, b, c, verb)), 0.8);
       };
       $("#nx").onclick = draw;
+    }
+    draw();
+  }
+  const BE = [["I am", "I'm"], ["He is", "He's"], ["She is", "She's"], ["It is", "It's"], ["You are", "You're"], ["We are", "We're"], ["They are", "They're"]];
+  const GQ = [
+    { p: "he", e: "\u{1F474}", q: "Who is he?", a: "He is my grandpa" },
+    { p: "he", e: "\u{1F468}", q: "Who is he?", a: "He is my dad" },
+    { p: "he", e: "\u{1F466}", q: "Who is he?", a: "He is my brother" },
+    { p: "he", e: "\u{1F935}", q: "Who is he?", a: "He is my husband" },
+    { p: "he", e: "\u{1F468}\u200D\u2708\uFE0F", q: "Who is he?", a: "He is a pilot" },
+    { p: "she", e: "\u{1F475}", q: "Who is she?", a: "She is my grandma" },
+    { p: "she", e: "\u{1F469}", q: "Who is she?", a: "She is my mom" },
+    { p: "she", e: "\u{1F467}", q: "Who is she?", a: "She is my sister" },
+    { p: "she", e: "\u{1F470}", q: "Who is she?", a: "She is my wife" },
+    { p: "she", e: "\u{1F469}\u200D\u{1F393}", q: "Who is she?", a: "She is a student" },
+    { p: "theyP", e: "\u{1F474}\u{1F475}", q: "Who are they?", a: "They are my grandpa and grandma" },
+    { p: "theyP", e: "\u{1F9D1}\u200D\u{1F91D}\u200D\u{1F9D1}", q: "Who are they?", a: "They are my friends" },
+    { p: "theyP", e: "\u{1F468}\u{1F469}", q: "Who are they?", a: "They are my mom and dad" },
+    { p: "it", e: "\u{1FA86}", q: "What is it?", a: "It is a doll" },
+    { p: "it", e: "\u{1F6B2}", q: "What is it?", a: "It is a bike" },
+    { p: "it", e: "\u{1F3BB}", q: "What is it?", a: "It is a violin" },
+    { p: "it", e: "\u{1F455}", q: "What is it?", a: "It is a T-shirt" },
+    { p: "it", e: "\u{1F354}", q: "What is it?", a: "It is a burger" },
+    { p: "it", e: "\u{1F355}", q: "What is it?", a: "It is a pizza" },
+    { p: "it", e: "\u{1F577}\uFE0F", q: "What is it?", a: "It is a spider" },
+    { p: "it", e: "\u{1F986}", q: "What is it?", a: "It is a duck" },
+    { p: "it", e: "\u26BE", q: "What is it?", a: "It is a baseball" },
+    { p: "it", e: "\u{1F3AE}", q: "What is it?", a: "It is a video game" },
+    { p: "theyT", e: "\u{1F5BC}\uFE0F\u{1F5BC}\uFE0F", q: "What are they?", a: "They are photos" },
+    { p: "theyT", e: "\u{1F986}\u{1F986}", q: "What are they?", a: "They are ducks" },
+    { p: "theyT", e: "\u{1F6B2}\u{1F6B2}", q: "What are they?", a: "They are bikes" },
+    { p: "theyT", e: "\u{1FA86}\u{1FA86}", q: "What are they?", a: "They are dolls" },
+    { p: "theyT", e: "\u{1F355}\u{1F355}", q: "What are they?", a: "They are pizzas" }
+  ];
+  const QUESTIONS = ["Who is he?", "Who is she?", "Who are they?", "What is it?", "What are they?"];
+  const BE_EXTRA = [
+    { e: "\u{1F9D1}\u200D\u{1F393}", a: "I am a student" },
+    { e: "\u{1F917}", a: "I am kind" },
+    { e: "\u{1F602}", a: "I am funny" },
+    { e: "\u{1F60C}", a: "I am calm" },
+    { e: "\u{1F9D1}\u200D\u{1F91D}\u200D\u{1F9D1}", a: "You are my friend" },
+    { e: "\u{1F60A}", a: "You are friendly" },
+    { e: "\u{1F46B}", a: "We are friends" },
+    { e: "\u{1F3EB}", a: "We are students" },
+    { e: "\u{1F602}", a: "He is funny" },
+    { e: "\u{1F917}", a: "She is kind" }
+  ];
+  const short = (s) => {
+    const f = BE.find(([full]) => s.indexOf(full + " ") === 0);
+    return f ? f[1] + s.slice(f[0].length) : s;
+  };
+  const gpic = (e) => '<div class="pic xl wiggle gram-pic"><span class="emo">'.concat(e, "</span></div>");
+  function gramSay(text) {
+    speak(text, 0.85);
+  }
+  function choiceRound({ i, N, score, lbl, body, opts, right, fbText, sayFirst, sayAfter, next, cls = "" }) {
+    play.innerHTML = header("C\xE2u ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n    <div class="bar"><i style="width:'.concat(i / N * 100, '%"></i></div>\n    <div class="prompt"><span class="lbl">').concat(lbl, "</span>").concat(body).concat(sayFirst ? '<button class="btn small" id="say">\u{1F50A} Nghe</button>' : "", '</div>\n    <div class="opts ').concat(opts.length > 3 ? "four" : "", " ").concat(cls, '">').concat(opts.map((o) => '<button class="opt en gram-opt" data-v="'.concat(esc(o), '">').concat(esc(o), "</button>")).join(""), '</div>\n    <div class="feedback" id="fb"></div>');
+    if (sayFirst) {
+      $("#say").onclick = () => gramSay(sayFirst);
+      later(() => gramSay(sayFirst), 250);
+    }
+    play.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+      const ok = b.dataset.v === right;
+      play.querySelectorAll(".opt").forEach((x) => {
+        x.disabled = true;
+        if (x.dataset.v === right)
+          x.classList.add("ok");
+      });
+      if (!ok) {
+        b.classList.add("no");
+        anim(b, "shake");
+      }
+      beep(ok);
+      const fb = $("#fb");
+      fb.className = "feedback " + (ok ? "ok" : "no");
+      fb.innerHTML = fbText;
+      gramSay(sayAfter);
+      later(() => next(ok), ok ? 2400 : 3400);
+    });
+  }
+  function BeMatch() {
+    const left = shuffle(BE), right = shuffle(BE);
+    let sel = null, matched = 0, tries = 0;
+    play.innerHTML = header("N\u1ED1i d\u1EA1ng \u0111\u1EA7y \u0111\u1EE7 v\u1EDBi d\u1EA1ng vi\u1EBFt t\u1EAFt.", '<span id="ms">0 / 7</span>') + '\n    <div class="match">\n      <div class="mcol">'.concat(left.map(([f]) => '<button class="mi w gram-mi" data-id="'.concat(esc(f), '">').concat(esc(f), "</button>")).join(""), '</div>\n      <div class="mcol">').concat(right.map(([f, s]) => '<button class="mi d gram-mi" data-id="'.concat(esc(f), '">').concat(esc(s), "</button>")).join(""), "</div>\n    </div>");
+    play.querySelectorAll(".mi.w").forEach((b) => b.onclick = () => {
+      if (b.classList.contains("done"))
+        return;
+      play.querySelectorAll(".mi.w").forEach((x) => x.classList.remove("sel"));
+      b.classList.add("sel");
+      sel = b;
+      gramSay(b.dataset.id);
+    });
+    play.querySelectorAll(".mi.d").forEach((b) => b.onclick = () => {
+      if (!sel || b.classList.contains("done"))
+        return;
+      tries++;
+      if (b.dataset.id === sel.dataset.id) {
+        sel.classList.remove("sel");
+        sel.classList.add("done");
+        b.classList.add("done");
+        sel = null;
+        matched++;
+        beep(true);
+        gramSay("".concat(b.dataset.id, ". ").concat(b.textContent, "."));
+        $("#ms").textContent = "".concat(matched, " / 7");
+        if (matched === 7)
+          later(() => finish("N\u1ED1i xong!", "7 c\u1EB7p trong ".concat(tries, " l\u01B0\u1EE3t"), BeMatch), 1200);
+      } else {
+        beep(false);
+        anim(b, "shake");
+      }
+    });
+  }
+  function AmIsAre() {
+    const N = 10, pool = shuffle([...shuffle(GQ).slice(0, 6), ...shuffle(BE_EXTRA).slice(0, 4)]);
+    let i = 0, score = 0;
+    function draw() {
+      if (i >= N)
+        return finish("Gi\u1ECFi ng\u1EEF ph\xE1p qu\xE1!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), AmIsAre);
+      const it = pool[i], m = it.a.match(/^(I|You|We|He|She|It|They) (am|is|are) (.*)$/), right = m[2];
+      choiceRound({
+        i,
+        N,
+        score,
+        lbl: "Ch\u1ECDn am, is hay are",
+        cls: "three",
+        body: gpic(it.e) + '<div class="vi-word en-sent">'.concat(esc(m[1]), ' <span class="blank-l">___</span> ').concat(esc(m[3]), ".</div>"),
+        opts: ["am", "is", "are"],
+        right,
+        fbText: "".concat(esc(it.a), '. <span class="muted">(').concat(esc(m[1] + " " + right), " = ").concat(esc(short(m[1] + " " + right + " x").slice(0, -2)), ")</span>"),
+        sayAfter: it.a + ".",
+        next: (ok) => {
+          if (ok)
+            score++;
+          i++;
+          draw();
+        }
+      });
+    }
+    draw();
+  }
+  function ShortForm() {
+    const N = 10, pool = shuffle([...GQ, ...BE_EXTRA]).slice(0, N);
+    let i = 0, score = 0;
+    function draw() {
+      if (i >= N)
+        return finish("Vi\u1EBFt t\u1EAFt chu\u1EA9n r\u1ED3i!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), ShortForm);
+      const it = pool[i], full = BE.find(([f]) => it.a.indexOf(f + " ") === 0), rest = it.a.slice(full[0].length);
+      const opts = shuffle([full[1], ...shuffle(BE.filter((x) => x !== full)).slice(0, 3).map((x) => x[1])]);
+      choiceRound({
+        i,
+        N,
+        score,
+        lbl: "Vi\u1EBFt g\u1ECDn ph\u1EA7n in \u0111\u1EADm",
+        body: gpic(it.e) + '<div class="vi-word en-sent"><b class="hl-be">'.concat(esc(full[0]), "</b>").concat(esc(rest), '.</div><div class="vi-word en-sent"><span class="blank-l">___</span>').concat(esc(rest), ".</div>"),
+        opts,
+        right: full[1],
+        fbText: "".concat(esc(full[0]), " = <b>").concat(esc(full[1]), "</b> \u2192 ").concat(esc(short(it.a)), "."),
+        sayAfter: "".concat(full[0], ". ").concat(full[1], ". ").concat(short(it.a), "."),
+        next: (ok) => {
+          if (ok)
+            score++;
+          i++;
+          draw();
+        }
+      });
+    }
+    draw();
+  }
+  function WhatWho() {
+    const N = 10, pool = shuffle(GQ).slice(0, N);
+    let i = 0, score = 0;
+    function draw() {
+      if (i >= N)
+        return finish("H\u1ECFi hay qu\xE1!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), WhatWho);
+      const it = pool[i], opts = shuffle([it.q, ...shuffle(QUESTIONS.filter((q) => q !== it.q)).slice(0, 3)]);
+      choiceRound({
+        i,
+        N,
+        score,
+        lbl: "Ch\u1ECDn c\xE2u h\u1ECFi \u0111\xFAng cho h\xECnh",
+        body: gpic(it.e) + '<span class="note">Ng\u01B0\u1EDDi \u2192 <b>Who</b> \xB7 \u0110\u1ED3 v\u1EADt, con v\u1EADt \u2192 <b>What</b></span>',
+        opts,
+        right: it.q,
+        fbText: "".concat(esc(it.q), " \u2013 ").concat(esc(short(it.a)), "."),
+        sayAfter: "".concat(it.q, " ").concat(short(it.a), "."),
+        cls: "gram-long",
+        next: (ok) => {
+          if (ok)
+            score++;
+          i++;
+          draw();
+        }
+      });
+    }
+    draw();
+  }
+  function AskAnswer() {
+    const N = 10, pool = shuffle(GQ).slice(0, N);
+    let i = 0, score = 0;
+    function draw() {
+      if (i >= N)
+        return finish("Tr\u1EA3 l\u1EDDi gi\u1ECFi l\u1EAFm!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), AskAnswer);
+      const it = pool[i], right = short(it.a) + ".";
+      const others = shuffle(GQ.filter((x) => x.e !== it.e && x.a.split(" ").pop() !== it.a.split(" ").pop())).slice(0, 3).map((x) => short(x.a) + ".");
+      choiceRound({
+        i,
+        N,
+        score,
+        lbl: "Nghe c\xE2u h\u1ECFi, ch\u1ECDn c\xE2u tr\u1EA3 l\u1EDDi \u0111\xFAng",
+        body: gpic(it.e) + '<div class="vi-word en-sent">'.concat(esc(it.q), "</div>"),
+        opts: shuffle([right, ...others]),
+        right,
+        fbText: "".concat(esc(it.q), " \u2013 ").concat(esc(right)),
+        sayFirst: it.q,
+        sayAfter: right,
+        cls: "gram-long",
+        next: (ok) => {
+          if (ok)
+            score++;
+          i++;
+          draw();
+        }
+      });
+    }
+    draw();
+  }
+  function GramBuild() {
+    const N = 8;
+    const pool = shuffle(GQ).slice(0, N).map((it, k) => {
+      const text = k % 3 === 0 ? it.q : k % 3 === 1 ? it.a + "." : short(it.a) + ".";
+      return { e: it.e, text };
+    });
+    let i = 0, score = 0;
+    function draw() {
+      if (i >= N)
+        return finish("Gh\xE9p c\xE2u gi\u1ECFi qu\xE1!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng ngay l\u1EA7n \u0111\u1EA7u"), GramBuild);
+      const it = pool[i], end = it.text.slice(-1), target = it.text.slice(0, -1).split(" ");
+      const extra = shuffle(["am", "is", "are", "What", "Who", "He's", "She's", "It's", "They're"].filter((x) => !target.includes(x))).slice(0, 2);
+      const tiles = shuffle([...target, ...extra]);
+      const filled = [];
+      let mistakes = 0;
+      function render() {
+        play.innerHTML = header("C\xE2u ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n        <div class="prompt"><span class="lbl">Gh\xE9p th\xE0nh c\xE2u \u0111\xFAng</span>'.concat(gpic(it.e), '</div>\n        <div class="sent" id="sent">').concat(target.map((_, s) => '<button class="sslot '.concat(filled[s] != null ? "filled" : "", '" data-s="').concat(s, '">').concat(filled[s] != null ? esc(tiles[filled[s]]) : "", "</button>")).join(""), '<span class="sent-end">').concat(end, '</span></div>\n        <div class="wtiles">').concat(tiles.map((t, k) => '<button class="wtile" data-k="'.concat(k, '" ').concat(filled.includes(k) ? "disabled" : "", ">").concat(esc(t), "</button>")).join(""), '</div>\n        <div class="row between"><button class="btn" id="clear">X\xF3a h\u1EBFt</button><button class="btn" id="say">\u{1F50A} Nghe m\u1EABu</button></div>\n        <div class="feedback" id="fb"></div>');
+        play.querySelectorAll(".wtile").forEach((b) => b.onclick = () => {
+          filled.push(+b.dataset.k);
+          speak(tiles[+b.dataset.k], 0.9);
+          check();
+        });
+        play.querySelectorAll(".sslot").forEach((b) => b.onclick = () => {
+          const s = +b.dataset.s;
+          if (filled[s] != null) {
+            filled.splice(s);
+            render();
+          }
+        });
+        $("#clear").onclick = () => {
+          filled.length = 0;
+          render();
+        };
+        $("#say").onclick = () => gramSay(it.text);
+      }
+      function check() {
+        render();
+        if (filled.length < target.length)
+          return;
+        if (filled.map((k) => tiles[k]).join(" ") === target.join(" ")) {
+          if (!mistakes)
+            score++;
+          $("#sent").classList.add("win");
+          beep(true);
+          const fb = $("#fb");
+          fb.className = "feedback ok";
+          fb.textContent = it.text;
+          play.querySelectorAll("button").forEach((x) => x.disabled = true);
+          gramSay(it.text);
+          later(() => {
+            i++;
+            draw();
+          }, 2600);
+        } else {
+          mistakes++;
+          beep(false);
+          anim($("#sent"), "shake");
+          later(() => {
+            filled.length = 0;
+            render();
+            $("#fb").className = "feedback no";
+            $("#fb").textContent = "Ch\u01B0a \u0111\xFAng th\u1EE9 t\u1EF1. B\u1EA5m \u{1F50A} Nghe m\u1EABu r\u1ED3i th\u1EED l\u1EA1i nh\xE9.";
+          }, 700);
+        }
+      }
+      render();
     }
     draw();
   }
