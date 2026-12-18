@@ -843,13 +843,52 @@ if (!Array.prototype.flatMap) {
     ["friendly", "th\xE2n thi\u1EC7n", "\u{1F60A}"],
     ["spider", "con nh\u1EC7n", "\u{1F577}\uFE0F"],
     ["duck", "con v\u1ECBt", "\u{1F986}"],
-    /* Unit 4 */
+    /* Unit 3 – What makes a group's identity? */
+    ["aunt", "c\xF4, d\xEC, b\xE1c g\xE1i", "\u{1F469}\u200D\u{1F9B0}"],
+    ["uncle", "ch\xFA, b\xE1c, c\u1EADu", "\u{1F9D4}"],
+    ["cousin", "anh ch\u1ECB em h\u1ECD", "\u{1F46B}"],
+    ["beach", "b\xE3i bi\u1EC3n", "\u{1F3D6}\uFE0F"],
+    ["swim", "b\u01A1i", "\u{1F3CA}"],
+    ["eat", "\u0103n", "\u{1F37D}\uFE0F"],
+    ["holiday", "k\u1EF3 ngh\u1EC9", "\u{1F9F3}"],
+    ["make sandcastles", "x\xE2y l\xE2u \u0111\xE0i c\xE1t", "\u{1F3F0}"],
+    ["watch TV", "xem ti vi", "\u{1F4FA}"],
+    ["laugh", "c\u01B0\u1EDDi", "\u{1F606}"],
+    ["team", "\u0111\u1ED9i", "\u{1F3C6}"],
+    ["soccer", "b\xF3ng \u0111\xE1", "\u26BD"],
+    ["uniform", "\u0111\u1ED3ng ph\u1EE5c", "\u{1F3BD}"],
+    ["coach", "hu\u1EA5n luy\u1EC7n vi\xEAn", "\u{1F4E3}"],
+    ["cheer", "c\u1ED5 v\u0169", "\u{1F64C}"],
+    ["group", "nh\xF3m", "\u{1F465}"],
+    ["art", "m\u1EF9 thu\u1EADt", "\u{1F5BC}\uFE0F"],
+    ["ballet", "m\xFAa ba l\xEA", "\u{1FA70}"],
+    ["chess", "c\u1EDD vua", "\u265F\uFE0F"],
+    ["club", "c\xE2u l\u1EA1c b\u1ED9", "\u{1F3AA}"],
+    ["make friends", "k\u1EBFt b\u1EA1n", "\u{1F91D}"],
+    ["learn", "h\u1ECDc", "\u270F\uFE0F"],
+    /* Unit 4 – What size is a community? */
+    ["classmates", "b\u1EA1n c\xF9ng l\u1EDBp", "\u{1F64B}"],
+    ["classroom", "l\u1EDBp h\u1ECDc", "\u{1FA91}"],
+    ["country", "\u0111\u1EA5t n\u01B0\u1EDBc", "\u{1F5FA}\uFE0F"],
+    ["town", "th\u1ECB tr\u1EA5n", "\u{1F3D8}\uFE0F"],
+    ["recess", "gi\u1EDD ra ch\u01A1i", "\u{1F514}"],
+    ["playground", "s\xE2n ch\u01A1i", "\u{1F6DD}"],
+    ["family", "gia \u0111\xECnh", "\u{1F468}\u200D\u{1F469}\u200D\u{1F467}"],
+    ["teacher", "gi\xE1o vi\xEAn", "\u{1F9D1}\u200D\u{1F3EB}"],
+    ["song", "b\xE0i h\xE1t", "\u{1F3B5}"],
+    ["parade", "cu\u1ED9c di\u1EC5u h\xE0nh", "\u{1F3BA}"],
     ["forest", "khu r\u1EEBng", "\u{1F332}"],
     ["plant", "c\xE2y, th\u1EF1c v\u1EADt", "\u{1F331}"],
     ["bear", "con g\u1EA5u", "\u{1F43B}"],
     ["deer", "con h\u01B0\u01A1u", "\u{1F98C}"],
     ["rabbit", "con th\u1ECF", "\u{1F430}"],
-    ["squirrel", "con s\xF3c", "\u{1F43F}\uFE0F"]
+    ["squirrel", "con s\xF3c", "\u{1F43F}\uFE0F"],
+    ["city", "th\xE0nh ph\u1ED1", "\u{1F3D9}\uFE0F"],
+    ["village", "ng\xF4i l\xE0ng", "\u{1F6D6}"],
+    ["subway", "t\xE0u \u0111i\u1EC7n ng\u1EA7m", "\u{1F687}"],
+    ["library", "th\u01B0 vi\u1EC7n", "\u{1F4DA}"],
+    ["museum", "b\u1EA3o t\xE0ng", "\u{1F3DB}\uFE0F"],
+    ["weekend", "cu\u1ED1i tu\u1EA7n", "\u{1F4C5}"]
   ];
   const EN_REMOVED = ["wood", "metal", "fabric", "glass", "paper", "plastic", "rock", "water"];
   const ABC_WORDS = [
@@ -882,7 +921,7 @@ if (!Array.prototype.flatMap) {
   ];
   let DEFAULT_WORDS = EN_WORDS;
   const MODES = {
-    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "T\u1EEB v\u1EF1ng v\xE0 ng\u1EEF ph\xE1p Unit 1\u20132: 6 tr\xF2 ng\u1EEF ph\xE1p, 11 tr\xF2 t\u1EEB v\u1EF1ng." },
+    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "T\u1EEB v\u1EF1ng Unit 1\u20134 v\xE0 ng\u1EEF ph\xE1p Unit 1\u20132: 6 tr\xF2 ng\u1EEF ph\xE1p, 11 tr\xF2 t\u1EEB v\u1EF1ng." },
     abc: { LS: "alphabet-local", words: ABC_WORDS, gameKey: "ab-game", def: "board", h1: "Alphabet", sub: "H\u1ECDc b\u1EA3ng ch\u1EEF c\xE1i A\u2013Z: nghe, nh\xECn, t\xECm v\xE0 x\u1EBFp ch\u1EEF." },
     math: { LS: "math-english-local", words: MATH_WORDS, gameKey: "mw-game", def: "countOn", h1: "Math English", sub: "To\xE1n b\u1EB1ng ti\u1EBFng Anh: s\u1ED1 0\u201320, ph\xE9p c\u1ED9ng v\xE0 counting on." }
   };
