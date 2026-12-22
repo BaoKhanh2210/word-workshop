@@ -267,6 +267,9 @@ details.add[open] summary{margin-bottom:12px}
 .hl-be{color:var(--s4);text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
 .sent-end{align-self:flex-end;font-family:var(--display);font-weight:800;font-size:28px;padding:0 2px 6px}
 .gram-mi{font-family:var(--display);font-weight:800}
+.games.en5{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:560px){.games.en5{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:420px){.games.en5{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .games.en34{grid-template-columns:repeat(3,minmax(0,1fr))}
 @media (max-width:560px){.games.en34{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cnt-pic{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;max-width:300px;font-size:48px;line-height:1.15;padding:4px 0}
@@ -951,7 +954,7 @@ if (!Array.prototype.flatMap) {
   ];
   let DEFAULT_WORDS = EN_WORDS;
   const MODES = {
-    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "T\u1EEB v\u1EF1ng Unit 1\u20135, ng\u1EEF ph\xE1p Unit 1\u20134: 12 tr\xF2 ng\u1EEF ph\xE1p, 11 tr\xF2 t\u1EEB v\u1EF1ng." },
+    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "T\u1EEB v\u1EF1ng v\xE0 ng\u1EEF ph\xE1p Unit 1\u20135: 15 tr\xF2 ng\u1EEF ph\xE1p, 11 tr\xF2 t\u1EEB v\u1EF1ng." },
     abc: { LS: "alphabet-local", words: ABC_WORDS, gameKey: "ab-game", def: "board", h1: "Alphabet", sub: "H\u1ECDc b\u1EA3ng ch\u1EEF c\xE1i A\u2013Z: nghe, nh\xECn, t\xECm v\xE0 x\u1EBFp ch\u1EEF." },
     math: { LS: "math-english-local", words: MATH_WORDS, gameKey: "mw-game", def: "countOn", h1: "Math English", sub: "To\xE1n b\u1EB1ng ti\u1EBFng Anh: s\u1ED1 0\u201320, ph\xE9p c\u1ED9ng v\xE0 counting on." }
   };
@@ -1365,6 +1368,9 @@ if (!Array.prototype.flatMap) {
       (_c = (_b = document.documentElement).requestFullscreen) == null ? void 0 : _c.call(_b).catch(() => setStatus("Tr\xECnh duy\u1EC7t n\xE0y kh\xF4ng cho to\xE0n m\xE0n h\xECnh. H\xE3y d\xF9ng ph\xEDm F11."));
   };
   const GAMES = [
+    { id: "whereIsAre", sec: "en5", ic: "\u{1F418}", name: "Where is / are", desc: "1 con \u2192 Where is, nhi\u1EC1u \u2192 Where are", min: 0 },
+    { id: "whereAnswer", sec: "en5", ic: "\u{1F4CD}", name: "\u1EDE \u0111\xE2u th\u1EBF?", desc: "Where's the cat? \u2013 It's on the box.", min: 0 },
+    { id: "whereBuild", sec: "en5", ic: "\u{1F9E9}", name: "Gh\xE9p c\xE2u Where", desc: "X\u1EBFp c\xE2u h\u1ECFi v\xE0 c\xE2u tr\u1EA3 l\u1EDDi", min: 0 },
     { id: "thereIsAre", sec: "en34", ic: "\u{1F382}", name: "There is / are", desc: "1 c\xE1i \u2192 There is, nhi\u1EC1u \u2192 There are", min: 0 },
     { id: "thereCount", sec: "en34", ic: "\u{1F522}", name: "\u0110\u1EBFm v\xE0 ch\u1ECDn c\xE2u", desc: "There are three cookies.", min: 0 },
     { id: "prepPick", sec: "en34", ic: "\u{1F4E6}", name: "\u1EDE \u0111\xE2u?", desc: "on, under, next to, behind", min: 0 },
@@ -1406,7 +1412,7 @@ if (!Array.prototype.flatMap) {
     { sec: "vocab", id: "wheel", ic: "\u{1F3A1}", name: "V\xF2ng quay", desc: "Quay ch\u1ECDn t\u1EEB, g\u1ECDi h\u1ECDc sinh", min: 2 }
   ];
   function renderGames() {
-    $("#games").innerHTML = { math: [["math", "To\xE1n: ph\xE9p c\u1ED9ng & counting on"], ["vocab", "T\u1EEB v\u1EF1ng: s\u1ED1 0\u201320 v\xE0 t\u1EEB to\xE1n h\u1ECDc"]], abc: [["abc", "Ch\u1EEF c\xE1i A\u2013Z"], ["vocab", "T\u1EEB v\u1EF1ng: A is for apple\u2026"]], en: [["en", "Ng\u1EEF ph\xE1p Unit 1\u20132: Verb \u201Cbe\u201D, What / Who"], ["en34", "Ng\u1EEF ph\xE1p Unit 3\u20134: There is / There are \xB7 on, under, next to, behind"], ["vocab", "Tr\xF2 ch\u01A1i t\u1EEB v\u1EF1ng"]] }[MODE].map(([sec, title]) => '<h3 class="gsec">'.concat(title, '</h3><div class="games ').concat(sec, '">') + GAMES.filter((g) => g.sec === sec).map((g) => '<button class="g" data-g="'.concat(g.id, '" aria-pressed="false"><span class="gi" aria-hidden="true">').concat(g.ic, "</span><b>").concat(g.name, "</b><span>").concat(g.desc, "</span></button>")).join("") + "</div>").join("");
+    $("#games").innerHTML = { math: [["math", "To\xE1n: ph\xE9p c\u1ED9ng & counting on"], ["vocab", "T\u1EEB v\u1EF1ng: s\u1ED1 0\u201320 v\xE0 t\u1EEB to\xE1n h\u1ECDc"]], abc: [["abc", "Ch\u1EEF c\xE1i A\u2013Z"], ["vocab", "T\u1EEB v\u1EF1ng: A is for apple\u2026"]], en: [["en", "Ng\u1EEF ph\xE1p Unit 1\u20132: Verb \u201Cbe\u201D, What / Who"], ["en34", "Ng\u1EEF ph\xE1p Unit 3\u20134: There is / There are \xB7 on, under, next to, behind"], ["en5", "Ng\u1EEF ph\xE1p Unit 5: Where is \u2026 ? / Where are \u2026 ?"], ["vocab", "Tr\xF2 ch\u01A1i t\u1EEB v\u1EF1ng"]] }[MODE].map(([sec, title]) => '<h3 class="gsec">'.concat(title, '</h3><div class="games ').concat(sec, '">') + GAMES.filter((g) => g.sec === sec).map((g) => '<button class="g" data-g="'.concat(g.id, '" aria-pressed="false"><span class="gi" aria-hidden="true">').concat(g.ic, "</span><b>").concat(g.name, "</b><span>").concat(g.desc, "</span></button>")).join("") + "</div>").join("");
   }
   $("#games").addEventListener("click", (e) => {
     const b = e.target.closest(".g");
@@ -1429,7 +1435,7 @@ if (!Array.prototype.flatMap) {
       cleanup();
       cleanup = null;
     }
-    const VG = GAMES.filter((x) => x.sec === "vocab" || x.sec === MODE || MODE === "en" && x.sec === "en34");
+    const VG = GAMES.filter((x) => x.sec === "vocab" || x.sec === MODE || MODE === "en" && (x.sec === "en34" || x.sec === "en5"));
     const g = VG.find((x) => x.id === id) || VG[0];
     game = g.id;
     lsSet(MODES[MODE].gameKey, game);
@@ -1443,7 +1449,7 @@ if (!Array.prototype.flatMap) {
       play.innerHTML = '<div class="empty"><h2>'.concat(g.name, "</h2><p>Tr\xF2 n\xE0y c\u1EA7n \xEDt nh\u1EA5t ").concat(g.min, " t\u1EEB. Hi\u1EC7n c\xF3 ").concat(gameWords().length, " t\u1EEB").concat(MODE === "abc" ? " cho ch\u1EEF ".concat(RL()[0], "\u2013").concat(RL()[RL().length - 1], ". H\xE3y ch\u1ECDn kho\u1EA3ng ch\u1EEF c\xE1i r\u1ED9ng h\u01A1n ho\u1EB7c ch\u01A1i tr\xF2 ch\u1EEF c\xE1i") : "", ".</p></div>");
       return;
     }
-    ({ thereIsAre: ThereIsAre, thereCount: ThereCount, prepPick: PrepPick, prepListen: PrepListen, build34: Build34, speak34: Speak34, beMatch: BeMatch, amIsAre: AmIsAre, shortForm: ShortForm, whatWho: WhatWho, askAnswer: AskAnswer, gramBuild: GramBuild, board: Board, listenLetter: ListenLetter, caseMatch: CaseMatch, firstLetter: FirstLetter, missingLetter: MissingLetter, abcOrder: AbcOrder, balloon: Balloon, hunt: Hunt, countOn: CountOn, missing: Missing, three: Three, build: Build, readLine: ReadLine, speak: Speak, listenEq: ListenEq, trueFalse: TrueFalse, cards: Cards, picture: Picture, quiz: Quiz, listen: Listen, spell: Spell, scramble: Scramble, guess: Guess, memory: Memory, match: Match, speed: Speed, wheel: Wheel })[game]();
+    ({ whereIsAre: WhereIsAre, whereAnswer: WhereAnswer, whereBuild: WhereBuild, thereIsAre: ThereIsAre, thereCount: ThereCount, prepPick: PrepPick, prepListen: PrepListen, build34: Build34, speak34: Speak34, beMatch: BeMatch, amIsAre: AmIsAre, shortForm: ShortForm, whatWho: WhatWho, askAnswer: AskAnswer, gramBuild: GramBuild, board: Board, listenLetter: ListenLetter, caseMatch: CaseMatch, firstLetter: FirstLetter, missingLetter: MissingLetter, abcOrder: AbcOrder, balloon: Balloon, hunt: Hunt, countOn: CountOn, missing: Missing, three: Three, build: Build, readLine: ReadLine, speak: Speak, listenEq: ListenEq, trueFalse: TrueFalse, cards: Cards, picture: Picture, quiz: Quiz, listen: Listen, spell: Spell, scramble: Scramble, guess: Guess, memory: Memory, match: Match, speed: Speed, wheel: Wheel })[game]();
   }
   function header(left, right) {
     return '<div class="row between"><span class="muted">'.concat(left, '</span><span class="score">').concat(right != null ? right : "", "</span></div>");
@@ -2306,16 +2312,16 @@ if (!Array.prototype.flatMap) {
   const PREPS = ["on", "under", "next to", "behind"];
   const POBJ = [["cat", "\u{1F431}"], ["dog", "\u{1F436}"], ["ball", "\u26BD"], ["teddy bear", "\u{1F9F8}"], ["duck", "\u{1F986}"], ["rabbit", "\u{1F430}"]];
   const refFor = (p) => p === "under" ? "table" : p === "behind" ? "box" : Math.random() < 0.5 ? "table" : "box";
-  function scene(prep, obj, ref, cls = "") {
+  function scene(prep, obj, ref, cls = "", n = 1) {
     const at = {
       table: { on: [150, 97], under: [150, 184], "next to": [252, 184] },
       box: { on: [150, 121], behind: [150, 132], "next to": [252, 184] }
     }[ref][prep];
-    const o = '<text x="'.concat(at[0], '" y="').concat(at[1], '" text-anchor="middle" font-size="48">').concat(obj[1], "</text>");
+    const o = n === 1 ? '<text x="'.concat(at[0], '" y="').concat(at[1], '" text-anchor="middle" font-size="48">').concat(obj[1], "</text>") : [-23, 23].map((d) => '<text x="'.concat(at[0] + d, '" y="').concat(at[1], '" text-anchor="middle" font-size="40">').concat(obj[1], "</text>")).join("");
     const table = '<rect x="86" y="97" width="128" height="12" rx="4" fill="#c98b4f"/><rect x="96" y="109" width="10" height="77" fill="#a86b35"/><rect x="194" y="109" width="10" height="77" fill="#a86b35"/>';
     const box = '<rect x="100" y="120" width="100" height="66" rx="4" fill="#e2a868" stroke="#a86b35" stroke-width="3"/><path d="M100 136 H200 M150 120 V136" stroke="#a86b35" stroke-width="3" fill="none"/>';
     const thing = ref === "table" ? table : box;
-    return '<svg class="scene '.concat(cls, '" viewBox="0 44 300 150" role="img" aria-label="The ').concat(obj[0], " is ").concat(prep, " the ").concat(ref, '">\n    <line x1="10" y1="187" x2="290" y2="187" stroke="currentColor" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>\n    ').concat(prep === "behind" ? o + thing : thing + o, "</svg>");
+    return '<svg class="scene '.concat(cls, '" viewBox="0 44 300 150" role="img" aria-label="').concat(n === 1 ? "The " + obj[0] + " is" : "Two " + obj[0] + " are", " ").concat(prep, " the ").concat(ref, '">\n    <line x1="10" y1="187" x2="290" y2="187" stroke="currentColor" stroke-opacity=".25" stroke-width="3" stroke-linecap="round"/>\n    ').concat(prep === "behind" ? o + thing : thing + o, "</svg>");
   }
   const prepSent = (prep, obj, ref) => "The ".concat(obj[0], " is ").concat(prep, " the ").concat(ref);
   function ThereIsAre() {
@@ -2539,6 +2545,156 @@ if (!Array.prototype.flatMap) {
         gramSay(text);
       };
       $("#nx").onclick = draw;
+    }
+    draw();
+  }
+  const W5 = [
+    ["baby elephant", "baby elephants", "\u{1F418}"],
+    ["crab", "crabs", "\u{1F980}"],
+    ["turtle", "turtles", "\u{1F422}"],
+    ["shark", "sharks", "\u{1F988}"],
+    ["lion", "lions", "\u{1F981}"],
+    ["baby", "babies", "\u{1F476}"],
+    ["deer", "deer", "\u{1F98C}"],
+    ["rabbit", "rabbits", "\u{1F430}"],
+    ["duck", "ducks", "\u{1F986}"]
+  ];
+  const W5PL = { cat: "cats", dog: "dogs", ball: "balls", "teddy bear": "teddy bears", duck: "ducks", rabbit: "rabbits" };
+  const whereQ = (obj, many) => many ? "Where are the ".concat(W5PL[obj[0]], "?") : "Where is the ".concat(obj[0], "?");
+  const whereA = (obj, many, prep, ref) => "".concat(many ? "They're" : "It's", " ").concat(prep, " the ").concat(ref, ".");
+  function WhereIsAre() {
+    const N = 10;
+    let i = 0, score = 0;
+    const qs = shuffle(W5.filter((t) => t[1] !== t[0])).concat(shuffle(W5)).slice(0, N).map((t, k) => ({ t, many: k % 2 === 1 && t[1] !== t[0] }));
+    function draw() {
+      if (i >= N)
+        return finish("H\u1ECFi Where gi\u1ECFi qu\xE1!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), WhereIsAre);
+      const { t, many } = qs[i], right = many ? "Where are" : "Where is", q = "".concat(right, " the ").concat(many ? t[1] : t[0], "?");
+      choiceRound({
+        i,
+        N,
+        score,
+        lbl: "Ch\u1ECDn Where is hay Where are",
+        cls: "gram-long",
+        body: cntPic(many ? 3 : 1, t) + '<div class="vi-word en-sent"><span class="blank-l">________</span> the '.concat(esc(many ? t[1] : t[0]), "?</div>"),
+        opts: ["Where is", "Where are"],
+        right,
+        fbText: "".concat(esc(q), ' <span class="muted">').concat(many ? "(nhi\u1EC1u \u2192 Where are)" : "(1 \u2192 Where is = Where's)", "</span>"),
+        sayAfter: q,
+        next: (ok) => {
+          if (ok)
+            score++;
+          i++;
+          draw();
+        }
+      });
+    }
+    draw();
+  }
+  function WhereAnswer() {
+    const N = 10;
+    let i = 0, score = 0;
+    const qs = shuffle(PREPS.concat(PREPS, PREPS)).slice(0, N);
+    function draw() {
+      if (i >= N)
+        return finish("Tr\u1EA3 l\u1EDDi \u0111\xFAng v\u1ECB tr\xED!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng"), WhereAnswer);
+      const prep = qs[i], obj = POBJ[rnd(0, POBJ.length - 1)], ref = refFor(prep), many = Math.random() < 0.45;
+      const q = whereQ(obj, many), right = whereA(obj, many, prep, ref);
+      const wrongPreps = shuffle(PREPS.filter((p) => p !== prep)).slice(0, 2).map((p) => whereA(obj, many, p, p === "under" ? "table" : p === "behind" ? "box" : ref));
+      const opts = shuffle([right, whereA(obj, !many, prep, ref), ...wrongPreps]);
+      choiceRound({
+        i,
+        N,
+        score,
+        lbl: "Nghe c\xE2u h\u1ECFi, ch\u1ECDn c\xE2u tr\u1EA3 l\u1EDDi \u0111\xFAng",
+        cls: "gram-long",
+        body: scene(prep, obj, ref, "", many ? 2 : 1) + '<div class="vi-word en-sent">'.concat(esc(q), "</div>"),
+        opts,
+        right,
+        fbText: "".concat(esc(q), " \u2013 ").concat(esc(right)),
+        sayFirst: q,
+        sayAfter: "".concat(q, " ").concat(right),
+        next: (ok) => {
+          if (ok)
+            score++;
+          i++;
+          draw();
+        }
+      });
+    }
+    draw();
+  }
+  function WhereBuild() {
+    const N = 8, items = [];
+    for (let k = 0; k < N; k++) {
+      if (k % 2 === 0) {
+        const t = W5[rnd(0, W5.length - 1)], many = k % 4 === 2 && t[1] !== t[0];
+        items.push({ pic: cntPic(many ? 3 : 1, t), text: "Where ".concat(many ? "are" : "is", " the ").concat(many ? t[1] : t[0], "?") });
+      } else {
+        const prep = PREPS[rnd(0, 3)], obj = POBJ[rnd(0, POBJ.length - 1)], ref = refFor(prep), many = Math.random() < 0.5;
+        items.push({ pic: scene(prep, obj, ref, "", many ? 2 : 1), text: "".concat(many ? "They are" : "It is", " ").concat(prep, " the ").concat(ref, "."), q: whereQ(obj, many) });
+      }
+    }
+    let i = 0, score = 0;
+    function draw() {
+      if (i >= N)
+        return finish("Gh\xE9p c\xE2u gi\u1ECFi qu\xE1!", "".concat(score, " / ").concat(N, " c\xE2u \u0111\xFAng ngay l\u1EA7n \u0111\u1EA7u"), WhereBuild);
+      const it = items[i], end = it.text.slice(-1), target = it.text.slice(0, -1).split(" ");
+      const extra = shuffle(["is", "are", "on", "under", "behind", "Where", "It", "They"].filter((x) => !target.includes(x))).slice(0, 2);
+      const tiles = shuffle([...target, ...extra]);
+      const filled = [];
+      let mistakes = 0;
+      function render() {
+        play.innerHTML = header("C\xE2u ".concat(i + 1, " / ").concat(N), "\u0110i\u1EC3m: ".concat(score)) + '\n        <div class="prompt"><span class="lbl">'.concat(it.q ? "Tr\u1EA3 l\u1EDDi c\xE2u h\u1ECFi" : "Gh\xE9p th\xE0nh c\xE2u h\u1ECFi", "</span>").concat(it.pic).concat(it.q ? '<div class="vi-word en-sent">'.concat(esc(it.q), "</div>") : "", '</div>\n        <div class="sent" id="sent">').concat(target.map((_, s) => '<button class="sslot '.concat(filled[s] != null ? "filled" : "", '" data-s="').concat(s, '">').concat(filled[s] != null ? esc(tiles[filled[s]]) : "", "</button>")).join(""), '<span class="sent-end">').concat(end, '</span></div>\n        <div class="wtiles">').concat(tiles.map((t, k) => '<button class="wtile" data-k="'.concat(k, '" ').concat(filled.includes(k) ? "disabled" : "", ">").concat(esc(t), "</button>")).join(""), '</div>\n        <div class="row between"><button class="btn" id="clear">X\xF3a h\u1EBFt</button><button class="btn" id="say">\u{1F50A} Nghe m\u1EABu</button></div>\n        <div class="feedback" id="fb"></div>');
+        play.querySelectorAll(".wtile").forEach((b) => b.onclick = () => {
+          filled.push(+b.dataset.k);
+          speak(tiles[+b.dataset.k], 0.9);
+          check();
+        });
+        play.querySelectorAll(".sslot").forEach((b) => b.onclick = () => {
+          const s = +b.dataset.s;
+          if (filled[s] != null) {
+            filled.splice(s);
+            render();
+          }
+        });
+        $("#clear").onclick = () => {
+          filled.length = 0;
+          render();
+        };
+        $("#say").onclick = () => gramSay((it.q ? it.q + " " : "") + it.text);
+      }
+      function check() {
+        render();
+        if (filled.length < target.length)
+          return;
+        if (filled.map((k) => tiles[k]).join(" ") === target.join(" ")) {
+          if (!mistakes)
+            score++;
+          $("#sent").classList.add("win");
+          beep(true);
+          const fb = $("#fb");
+          fb.className = "feedback ok";
+          fb.textContent = it.text;
+          play.querySelectorAll("button").forEach((x) => x.disabled = true);
+          gramSay((it.q ? it.q + " " : "") + it.text);
+          later(() => {
+            i++;
+            draw();
+          }, 2800);
+        } else {
+          mistakes++;
+          beep(false);
+          anim($("#sent"), "shake");
+          later(() => {
+            filled.length = 0;
+            render();
+            $("#fb").className = "feedback no";
+            $("#fb").textContent = "Ch\u01B0a \u0111\xFAng th\u1EE9 t\u1EF1. B\u1EA5m \u{1F50A} Nghe m\u1EABu r\u1ED3i th\u1EED l\u1EA1i nh\xE9.";
+          }, 700);
+        }
+      }
+      render();
     }
     draw();
   }
