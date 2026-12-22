@@ -895,7 +895,30 @@ if (!Array.prototype.flatMap) {
     ["subway", "t\xE0u \u0111i\u1EC7n ng\u1EA7m", "\u{1F687}"],
     ["library", "th\u01B0 vi\u1EC7n", "\u{1F4DA}"],
     ["museum", "b\u1EA3o t\xE0ng", "\u{1F3DB}\uFE0F"],
-    ["weekend", "cu\u1ED1i tu\u1EA7n", "\u{1F4C5}"]
+    ["weekend", "cu\u1ED1i tu\u1EA7n", "\u{1F4C5}"],
+    /* Unit 5 – Why do we need communities? */
+    ["mother", "m\u1EB9", "\u{1F931}"],
+    ["baby", "em b\xE9", "\u{1F476}"],
+    ["herd", "\u0111\xE0n (voi, b\xF2\u2026)", "\u{1F418}\u{1F418}\u{1F418}"],
+    ["leader", "ng\u01B0\u1EDDi d\u1EABn \u0111\u1EA7u, th\u1EE7 l\u0129nh", "\u{1F451}"],
+    ["lion", "s\u01B0 t\u1EED", "\u{1F981}"],
+    ["help", "gi\xFAp \u0111\u1EE1", "\u{1F6DF}"],
+    ["drink", "u\u1ED1ng", "\u{1F964}"],
+    ["find", "t\xECm", "\u{1F50D}"],
+    ["safe", "an to\xE0n", "\u{1F6E1}\uFE0F"],
+    ["water", "n\u01B0\u1EDBc", "\u{1F4A7}"],
+    ["coral reef", "r\u1EA1n san h\xF4", "\u{1FAB8}"],
+    ["ocean", "\u0111\u1EA1i d\u01B0\u01A1ng", "\u{1F30A}"],
+    ["crab", "con cua", "\u{1F980}"],
+    ["seagrass", "c\u1ECF bi\u1EC3n", "\u{1F33F}"],
+    ["shark", "c\xE1 m\u1EADp", "\u{1F988}"],
+    ["turtle", "con r\xF9a", "\u{1F422}"],
+    ["hospital", "b\u1EC7nh vi\u1EC7n", "\u{1F3E5}"],
+    ["supermarket", "si\xEAu th\u1ECB", "\u{1F6D2}"],
+    ["mail carrier", "ng\u01B0\u1EDDi \u0111\u01B0a th\u01B0", "\u{1F4EE}"],
+    ["doctor", "b\xE1c s\u0129", "\u{1F9D1}\u200D\u2695\uFE0F"],
+    ["police officer", "c\u1EA3nh s\xE1t", "\u{1F46E}"],
+    ["work", "l\xE0m vi\u1EC7c", "\u{1F4BC}"]
   ];
   const EN_REMOVED = ["wood", "metal", "fabric", "glass", "paper", "plastic", "rock", "water"];
   const ABC_WORDS = [
@@ -928,7 +951,7 @@ if (!Array.prototype.flatMap) {
   ];
   let DEFAULT_WORDS = EN_WORDS;
   const MODES = {
-    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "T\u1EEB v\u1EF1ng v\xE0 ng\u1EEF ph\xE1p Unit 1\u20134: 12 tr\xF2 ng\u1EEF ph\xE1p, 11 tr\xF2 t\u1EEB v\u1EF1ng." },
+    en: { LS: "word-workshop-local", words: EN_WORDS, gameKey: "ww-game", def: "cards", h1: "English Words", sub: "T\u1EEB v\u1EF1ng Unit 1\u20135, ng\u1EEF ph\xE1p Unit 1\u20134: 12 tr\xF2 ng\u1EEF ph\xE1p, 11 tr\xF2 t\u1EEB v\u1EF1ng." },
     abc: { LS: "alphabet-local", words: ABC_WORDS, gameKey: "ab-game", def: "board", h1: "Alphabet", sub: "H\u1ECDc b\u1EA3ng ch\u1EEF c\xE1i A\u2013Z: nghe, nh\xECn, t\xECm v\xE0 x\u1EBFp ch\u1EEF." },
     math: { LS: "math-english-local", words: MATH_WORDS, gameKey: "mw-game", def: "countOn", h1: "Math English", sub: "To\xE1n b\u1EB1ng ti\u1EBFng Anh: s\u1ED1 0\u201320, ph\xE9p c\u1ED9ng v\xE0 counting on." }
   };
@@ -1035,6 +1058,16 @@ if (!Array.prototype.flatMap) {
           setTimeout(() => setStatus(""), 5e3);
         }
       }
+    }
+    if (MODE === "en" && !lsGet(LS + "-water-v1", false)) {
+      if (!words.some((w) => w.id === "water")) {
+        const wd = mkDefaults().find((w) => w.id === "water");
+        if (wd) {
+          words = words.concat([__spreadProps(__spreadValues({}, wd), { createdAt: Date.now() + 999 })]);
+          persist();
+        }
+      }
+      lsSet(LS + "-water-v1", true);
     }
     lsSet(seenKey, [.../* @__PURE__ */ new Set([...lsGet(seenKey, []), ...DEFAULT_WORDS.map(([w]) => slug(w)), ...words.map((w) => w.id)])]);
     onWords();
